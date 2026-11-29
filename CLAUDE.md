@@ -85,7 +85,7 @@ Page indépendante ouverte par QR code : « La mission des lutins farceurs », p
 - Départ décalé : tirage au hasard parmi `NOEL_DEPARTS` ([1, 4]), ou forcé avec `noel.html?depart=4`. L'histoire reprend au début après la dernière étape.
 - Voix : à enregistrer par l'utilisateur. `noel.html?script` affiche la liste des fichiers (`noel/audio/<clé>.mp3`) et leurs textes. Il suffit ensuite de passer `NOEL_VOIX.active` à `true`. Le texte reste toujours affiché, en secours.
 - Photos des zones : déposer les images dans `noel/photos/` et renseigner `photo` dans chaque étape de `story.js`.
-- Documents à imprimer : `impressions/imprimer.html?doc=empreintes|grelots|affiches`, générés à partir de `story.js` et `art.js`, avec `&page=N` pour l'aperçu d'une page.
+- Documents à imprimer : `impressions/imprimer.html?doc=empreintes|grelots|affiches|affiche-appli|affiche-noel` (les deux dernières : affiches d'entrée avec QR code vers le site, adresse dans `SITE_URL` de `imprimer.js`), générés à partir de `story.js` et `art.js`, avec `&page=N` pour l'aperçu d'une page.
   - Les PDF sont dans `impressions/` : empreintes au sol (4 par feuille A4), grelots recto-verso (jetons de 50 mm, 12 par feuille, recto puis verso pour chaque dessin, grille centrée pour que le verso tombe derrière le recto), affiches des 7 jeux et fiche d'installation.
   - Pour les régénérer après une modification des textes : `msedge --headless=new --no-pdf-header-footer --virtual-time-budget=6000 --print-to-pdf=<fichier> "file:///…/impressions/imprimer.html?doc=…"`.
 

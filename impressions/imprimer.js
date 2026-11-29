@@ -116,7 +116,95 @@ function docAffiches() {
     return recap + posters.join('');
 }
 
-const PRINT_DOCS = { empreintes: docEmpreintes, grelots: docGrelots, affiches: docAffiches };
+// --- 4. Affiches d'entrée avec QR code ---
+// Adresse publique du site (GitHub Pages).
+const SITE_URL = 'https://lokktay.github.io/FC-fun-climbing/';
+
+function qrSvg(url, color = '#1B1B1B') {
+    const qr = qrcode(0, 'M');
+    qr.addData(url);
+    qr.make();
+    const count = qr.getModuleCount();
+    let path = '';
+    for (let row = 0; row < count; row += 1) {
+        for (let col = 0; col < count; col += 1) {
+            if (qr.isDark(row, col)) path += `M${col} ${row}h1v1h-1z`;
+        }
+    }
+    return `<svg class="qr" viewBox="-2 -2 ${count + 4} ${count + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${count + 4}" height="${count + 4}" fill="#fff"/><path d="${path}" fill="${color}"/></svg>`;
+}
+
+function mountainSvg(className) {
+    return `
+        <svg class="${className}" viewBox="0 0 120 90" aria-hidden="true">
+            <path d="M4 86L44 22L62 48L76 30L116 86Z" fill="#fff"/>
+            <path d="M44 22L54 38L48 36L42 44L36 38Z" fill="#C4B5FD"/>
+            <path d="M76 30L84 42L78 41L74 46L70 41Z" fill="#99F6E4"/>
+            <circle cx="92" cy="18" r="9" fill="#FDE68A"/>
+        </svg>`;
+}
+
+function docAfficheAppli() {
+    return `
+        <section class="page page--app">
+            <div class="app-blob app-blob--1"></div>
+            <div class="app-blob app-blob--2"></div>
+            <div class="app-head">
+                ${mountainSvg('app-mountain')}
+                <h1>Climb Up</h1>
+                <p>Fun Climbing <span>•</span> Défis</p>
+            </div>
+            <div class="app-card">
+                <h2>Relève les défis de la salle&nbsp;!</h2>
+                <div class="app-qr">${qrSvg(SITE_URL, '#4C1D95')}</div>
+                <p class="app-scan">📱 Scanne-moi avec ton téléphone</p>
+                <ol class="app-steps">
+                    <li><b>1</b><span>Choisis ton pseudo<small>Pas de compte, pas de mot de passe</small></span></li>
+                    <li><b>2</b><span>Valide les défis des ateliers<small>Chaque défi réussi rapporte des points</small></span></li>
+                    <li><b>3</b><span>Grimpe au classement<small>Du jour, de la semaine et du mois</small></span></li>
+                </ol>
+            </div>
+        </section>`;
+}
+
+function docAfficheNoel() {
+    const url = `${SITE_URL}noel.html`;
+    return `
+        <section class="page page--xmas">
+            <div class="xmas-snowdots"></div>
+            <div class="poster-band"></div>
+            <p class="xmas-kicker">Goûter de Noël · École d'escalade</p>
+            <h1 class="xmas-title">La mission des<br>lutins farceurs</h1>
+            <div class="xmas-cast">
+                ${noelLutinSvg('pepin', 'xmas-cast-lutin')}
+                ${noelPereNoelSvg('xmas-cast-santa')}
+                ${noelLutinSvg('grelot', 'xmas-cast-lutin')}
+                ${noelLutinSvg('paillette', 'xmas-cast-lutin')}
+            </div>
+            <div class="xmas-card">
+                <p class="xmas-story">Cette nuit, Pépin, Grelot et Paillette ont fait plein de bêtises dans la salle… et ils ont caché les grelots du traîneau&nbsp;!</p>
+                <div class="xmas-qr-row">
+                    <div class="xmas-qr">${qrSvg(url, '#8E0E14')}</div>
+                    <div class="xmas-how">
+                        <strong>Aide le Père Noël à tout réparer&nbsp;!</strong>
+                        <span>📱 Scanne le QR code avec le téléphone d'un parent</span>
+                        <span>🧒 Pour les enfants de 3 à 5 ans</span>
+                        <span>🔔 7 bêtises à réparer, 7 grelots à retrouver</span>
+                    </div>
+                </div>
+            </div>
+            <div class="xmas-ground"></div>
+            <div class="xmas-ground-trees"><span>🎄</span><span>⛄</span><span>🎁</span><span>🎄</span></div>
+        </section>`;
+}
+
+const PRINT_DOCS = {
+    empreintes: docEmpreintes,
+    grelots: docGrelots,
+    affiches: docAffiches,
+    'affiche-appli': docAfficheAppli,
+    'affiche-noel': docAfficheNoel
+};
 const printDoc = new URLSearchParams(location.search).get('doc') || 'affiches';
 document.title = `Impression · ${printDoc}`;
 document.getElementById('pages').innerHTML = (PRINT_DOCS[printDoc] || docAffiches)();

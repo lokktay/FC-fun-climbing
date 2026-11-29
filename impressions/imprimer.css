@@ -110,3 +110,113 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1B
 .recap-emoji { font-size: 8mm; text-align: center; }
 .recap-dot { display: inline-block; width: 3mm; height: 3mm; margin-right: 1.5mm; border-radius: 50%; vertical-align: middle; }
 .recap-notes { margin: 6mm 0 0; padding-left: 6mm; text-align: left; font-size: 3.6mm; line-height: 1.5; color: #374151; }
+
+/* --- Affiche de l'appli Fun Climbing (couleurs de l'appli : violet et turquoise) --- */
+.page--app {
+    padding: 18mm 16mm;
+    color: #1B1B1B;
+    background: linear-gradient(160deg, #6D28D9 0%, #7C3AED 40%, #14B8A6 100%);
+    text-align: center;
+}
+.app-blob { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.app-blob--1 { width: 120mm; height: 120mm; left: -40mm; top: -30mm; }
+.app-blob--2 { width: 90mm; height: 90mm; right: -30mm; bottom: 40mm; }
+.app-head { position: relative; color: #fff; }
+.app-mountain { width: 34mm; height: auto; }
+.app-head h1 { margin: 1mm 0 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 26mm; line-height: 1; letter-spacing: .01em; text-shadow: 0 1.5mm 0 rgba(46, 16, 101, .35); }
+.app-head p { margin: 2mm 0 0; font-size: 6.5mm; font-weight: 800; letter-spacing: .04em; }
+.app-head p span { color: #99F6E4; margin: 0 2mm; }
+.app-card {
+    position: relative;
+    margin: 10mm auto 0;
+    padding: 9mm 12mm 7mm;
+    max-width: 160mm;
+    border-radius: 10mm;
+    background: #fff;
+    box-shadow: 0 6mm 16mm rgba(46, 16, 101, .35);
+}
+.app-card h2 { margin: 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 10mm; line-height: 1.1; color: #6D28D9; }
+.app-qr { width: 78mm; margin: 6mm auto 0; padding: 3mm; border-radius: 6mm; box-shadow: inset 0 0 0 1.2mm #EDE9FE; }
+.qr { display: block; width: 100%; height: auto; }
+.app-scan { margin: 3mm 0 0; font-size: 5.6mm; font-weight: 900; color: #0F766E; }
+.app-steps { margin: 7mm 0 0; padding: 0; list-style: none; text-align: left; display: grid; gap: 3.5mm; }
+.app-steps li { display: flex; align-items: center; gap: 4mm; }
+.app-steps b {
+    display: grid;
+    flex: 0 0 11mm;
+    height: 11mm;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7C3AED, #14B8A6);
+    color: #fff;
+    font-family: 'Lilita One', sans-serif;
+    font-weight: 400;
+    font-size: 6mm;
+}
+.app-steps span { font-size: 5.4mm; font-weight: 800; line-height: 1.2; }
+.app-steps small { display: block; font-size: 3.8mm; font-weight: 600; color: #6B7280; }
+.app-url { margin: 6mm 0 0; font-size: 3.6mm; color: #9CA3AF; }
+
+/* --- Affiche du jeu de Noël --- */
+.page--xmas {
+    padding: 22mm 14mm 12mm;
+    color: #fff;
+    background: radial-gradient(ellipse 90% 45% at 50% 0%, #F0393F, transparent 70%), linear-gradient(180deg, #D81F28, #A81017);
+    text-align: center;
+}
+.xmas-snowdots {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 10mm 14mm, rgba(255, 255, 255, .8) 1mm, transparent 1.3mm),
+        radial-gradient(circle at 34mm 40mm, rgba(255, 255, 255, .6) .7mm, transparent 1mm),
+        radial-gradient(circle at 22mm 62mm, rgba(255, 255, 255, .7) 1.2mm, transparent 1.5mm);
+    background-size: 44mm 70mm;
+}
+.xmas-kicker {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding: 1.5mm 5mm;
+    border-radius: 99mm;
+    background: #12A150;
+    font-size: 4.2mm;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.xmas-title { position: relative; margin: 5mm 0 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 17mm; line-height: 1.02; text-shadow: 0 1.6mm 0 #8E0E14; }
+.xmas-cast { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 2mm; margin: 6mm 0 0; }
+.xmas-cast-lutin { width: 36mm; height: auto; }
+.xmas-cast-santa { width: 48mm; height: auto; }
+.xmas-card {
+    position: relative;
+    margin: 5mm auto 0;
+    padding: 9mm 9mm 8mm;
+    max-width: 176mm;
+    border-radius: 9mm;
+    background: #fff;
+    color: #1B1B1B;
+    box-shadow: 0 6mm 16mm rgba(80, 0, 0, .35);
+    overflow: hidden;
+}
+.xmas-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4mm; background: repeating-linear-gradient(-45deg, #fff 0 3mm, #E3262E 3mm 6mm); }
+.xmas-story { margin: 0; font-size: 5.6mm; font-weight: 800; line-height: 1.35; }
+.xmas-qr-row { display: flex; align-items: center; gap: 7mm; margin-top: 6mm; text-align: left; }
+.xmas-qr { flex: 0 0 66mm; padding: 2.5mm; border-radius: 5mm; box-shadow: inset 0 0 0 1.4mm #FFC93C; }
+.xmas-how { display: grid; gap: 3mm; }
+.xmas-how strong { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 8mm; line-height: 1.1; color: #E3262E; }
+.xmas-how span { font-size: 4.6mm; font-weight: 700; line-height: 1.3; }
+.xmas-url { position: relative; margin: 5mm 0 0; font-size: 3.6mm; color: rgba(255, 255, 255, .8); }
+.xmas-ground {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: -28mm;
+    height: 70mm;
+    border-radius: 50% 50% 0 0;
+    background: #fff;
+    box-shadow: 0 -2mm 6mm rgba(80, 0, 0, .2);
+}
+.xmas-ground-trees { position: absolute; left: 0; right: 0; bottom: 18mm; display: flex; justify-content: space-between; padding: 0 12mm; font-size: 16mm; }
+.page--xmas .xmas-url { position: absolute; left: 0; right: 0; bottom: 8mm; color: #9CA3AF; }
