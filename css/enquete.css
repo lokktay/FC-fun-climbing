@@ -1,0 +1,417 @@
+/* Enquête du goûter de Noël (noel-enquete.html), pour les 6 – 13 ans.
+   S'appuie sur le skin Noël de css/styles.css (variables --fest-* de .theme-christmas).
+   Style « dossier d'enquête » : cartes blanches, étiquettes, tampons. */
+
+.fest-skin .enq-main {
+    position: relative;
+    z-index: 10;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 3.4rem 1rem 9rem;
+}
+
+/* --- Carte --- */
+.enq-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.8rem 1.15rem 1.5rem;
+    border-radius: 1.5rem;
+    color: #1B1B1B;
+    background: #fff;
+    box-shadow: 0 16px 36px var(--fest-shadow);
+}
+.enq-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 10px;
+    background: var(--fest-band);
+}
+.enq-kicker {
+    margin-bottom: .25rem;
+    font-size: .72rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--fest-primary-dark);
+}
+.enq-title {
+    font-family: var(--fest-display);
+    font-size: clamp(1.7rem, 6.5vw, 2.2rem);
+    line-height: 1.05;
+    color: var(--fest-accent);
+}
+.enq-title--big { font-size: clamp(2.2rem, 9vw, 3rem); color: var(--fest-primary-dark); }
+.enq-story { font-size: 1.05rem; font-weight: 700; line-height: 1.5; color: #1F2937; }
+.enq-help { margin-top: .4rem; color: #6B7280; font-size: .92rem; }
+.enq-question {
+    margin: 1.4rem 0 .7rem;
+    font-family: var(--fest-display);
+    font-size: 1.35rem;
+    color: var(--fest-primary-dark);
+}
+.enq-label { display: block; font-weight: 900; color: #374151; }
+.enq-oops { margin-top: .8rem; color: #B3121B; font-weight: 900; }
+
+/* --- Boutons et champs --- */
+.enq-btn {
+    display: flex;
+    width: 100%;
+    min-height: 3.6rem;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: .6rem 1rem;
+    border: 3px solid #fff;
+    border-radius: 1.2rem;
+    color: #fff;
+    background: linear-gradient(180deg, var(--fest-primary-light), var(--fest-primary-dark));
+    box-shadow: 0 5px 0 var(--fest-primary-deep), 0 12px 24px var(--fest-shadow);
+    font-family: var(--fest-display);
+    font-size: 1.35rem;
+    transition: transform .1s ease, box-shadow .1s ease;
+}
+.enq-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--fest-primary-deep), 0 6px 14px var(--fest-shadow); }
+.enq-btn--red { background: linear-gradient(180deg, #F0393F, #B3121B); box-shadow: 0 5px 0 #6E0A10, 0 12px 24px var(--fest-shadow); }
+.enq-btn--red:active { box-shadow: 0 1px 0 #6E0A10, 0 6px 14px var(--fest-shadow); }
+.enq-btn--light {
+    min-height: 3rem;
+    border: 2px solid var(--fest-primary);
+    color: var(--fest-primary-dark);
+    background: var(--fest-track);
+    box-shadow: 0 4px 0 #BFE3CD;
+    font-size: 1.1rem;
+}
+.enq-btn--light:active { box-shadow: 0 1px 0 #BFE3CD; }
+.enq-link { color: #6B7280; font-size: .9rem; font-weight: 700; text-decoration: underline; }
+.enq-input {
+    width: 100%;
+    margin-top: .35rem;
+    padding: .8rem 1rem;
+    border: 3px solid #E5E7EB;
+    border-radius: 1rem;
+    background: #F9FAFB;
+    font-family: var(--fest-display);
+    font-size: 1.4rem;
+    text-align: center;
+    outline: none;
+}
+.enq-input:focus { border-color: var(--fest-primary); }
+.enq-input--small { margin-top: 0; font-size: 1.1rem; padding: .6rem .8rem; }
+.enq-members { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .35rem; }
+.enq-answer { display: grid; gap: .6rem; }
+.enq-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.4rem; }
+
+/* --- Choix du niveau --- */
+.enq-levels { display: grid; gap: .6rem; margin-top: .35rem; }
+.enq-level input { position: absolute; opacity: 0; }
+.enq-level span {
+    display: grid;
+    gap: .1rem;
+    padding: .8rem 1rem;
+    border: 3px solid #E5E7EB;
+    border-radius: 1rem;
+    cursor: pointer;
+    text-align: left;
+}
+.enq-level b { font-family: var(--fest-display); font-weight: 400; font-size: 1.3rem; color: #1F2937; }
+.enq-level i { font-style: normal; font-weight: 900; color: var(--fest-accent); font-size: .85rem; }
+.enq-level small { color: #6B7280; }
+.enq-level input:checked + span { border-color: var(--fest-primary); background: var(--fest-track); box-shadow: 0 0 0 3px rgba(18, 161, 80, .25); }
+.enq-level input:focus-visible + span { outline: 3px solid var(--fest-highlight); }
+
+/* --- Introduction --- */
+.enq-sleigh { position: relative; overflow: hidden; margin: .5rem -1.15rem .5rem; padding: .5rem 0 1rem; background: linear-gradient(180deg, #1E2A5A, #3B4C8C); }
+.enq-sleigh-art { display: block; width: 86%; height: auto; margin: 0 auto; filter: grayscale(.45); }
+.enq-sleigh-tape {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    bottom: 18%;
+    padding: .2rem 0;
+    transform: rotate(-6deg);
+    background: repeating-linear-gradient(-45deg, #FFC93C 0 14px, #1B1B1B 14px 28px);
+    color: #fff;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px #000, 0 0 6px #000;
+}
+.enq-sleigh--fly { background: linear-gradient(180deg, #9BD8F5, #EEF8FD); }
+.enq-sleigh--fly .enq-sleigh-art { filter: none; animation: enqFly 3.5s ease-in-out infinite; }
+.enq-cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: 1.1rem; }
+.enq-cast figure { display: flex; flex-direction: column; align-items: center; }
+.enq-cast-art { width: 100%; max-width: 92px; height: auto; animation: enqWiggle 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.enq-cast figure:nth-child(2) .enq-cast-art { animation-delay: -.8s; }
+.enq-cast figure:nth-child(3) .enq-cast-art { animation-delay: -1.6s; }
+.enq-cast figcaption { font-family: var(--fest-display); color: var(--fest-accent); font-size: 1.05rem; }
+
+/* --- Règles --- */
+.enq-rules { display: grid; gap: .6rem; margin-top: 1rem; }
+.enq-rules li { display: flex; gap: .75rem; align-items: flex-start; padding: .7rem .8rem; border-radius: 1rem; background: #F9FAFB; }
+.enq-rules span { font-size: 1.6rem; line-height: 1; }
+.enq-rules p { font-weight: 700; line-height: 1.4; }
+.enq-goal, .enq-note {
+    margin-top: 1rem;
+    padding: .85rem 1rem;
+    border: 2px dashed var(--fest-highlight);
+    border-radius: 1rem;
+    background: #FFF8E1;
+    color: #5B4200;
+    line-height: 1.45;
+    text-align: left;
+}
+
+/* --- Lettres du mot de passe --- */
+.enq-letters { display: flex; justify-content: center; gap: .3rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.enq-letters span {
+    position: relative;
+    display: grid;
+    width: 2.3rem;
+    height: 2.6rem;
+    place-items: center;
+    border: 2px dashed rgba(255, 255, 255, .75);
+    border-radius: .6rem;
+    background: rgba(255, 255, 255, .15);
+    color: rgba(255, 255, 255, .8);
+}
+.enq-letters b { font-family: var(--fest-display); font-weight: 400; font-size: 1.3rem; }
+.enq-letters i { position: absolute; right: 2px; bottom: 0; font-style: normal; font-size: .55rem; font-weight: 900; opacity: .7; }
+.enq-letters span.is-on { border: 3px solid #fff; background: var(--fest-highlight); color: var(--fest-highlight-text); box-shadow: 0 0 12px rgba(255, 201, 60, .8); }
+
+/* --- Carte des lieux --- */
+.enq-map { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+.enq-place {
+    position: relative;
+    display: flex;
+    gap: .55rem;
+    align-items: center;
+    min-height: 4.4rem;
+    padding: .6rem .7rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 4px 0 #E5E7EB;
+    text-align: left;
+}
+.enq-place:active { transform: translateY(3px); box-shadow: 0 1px 0 #E5E7EB; }
+.enq-place-icon { font-size: 1.7rem; line-height: 1; }
+.enq-place-text { display: grid; line-height: 1.15; }
+.enq-place-text b { font-size: .92rem; }
+.enq-place-text small { margin-top: .15rem; color: #6B7280; font-weight: 700; font-size: .72rem; }
+.enq-place.is-done { background: var(--fest-track); border-color: #BFE3CD; box-shadow: 0 4px 0 #BFE3CD; }
+.enq-place.is-advised { border-color: var(--fest-accent); box-shadow: 0 4px 0 #F9A8AB, 0 0 0 3px rgba(227, 38, 46, .18); }
+.enq-place-flag {
+    position: absolute;
+    top: -.55rem;
+    right: .5rem;
+    padding: .05rem .5rem;
+    border-radius: 9999px;
+    background: var(--fest-accent);
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* --- Lieu --- */
+.enq-art { display: flex; justify-content: center; margin: .6rem 0 .8rem; }
+.enq-temoin { width: min(36vw, 140px); height: auto; animation: enqWiggle 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.enq-temoin--small { width: min(26vw, 100px); }
+.enq-done { display: inline-block; margin-top: 1rem; padding: .5rem 1rem; border-radius: 9999px; background: var(--fest-track); color: var(--fest-primary-dark); font-weight: 900; }
+
+/* --- Indice --- */
+.enq-clue-type {
+    display: inline-block;
+    margin-top: .4rem;
+    padding: .25rem .9rem;
+    border: 3px solid currentColor;
+    border-radius: .5rem;
+    transform: rotate(-3deg);
+    font-family: var(--fest-display);
+    font-size: 1.3rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+.enq-clue-type--alibi { color: #12A150; }
+.enq-clue-type--preuve { color: #E3262E; }
+.enq-clue-type--mobile { color: #7C3AED; }
+.enq-clue {
+    margin-top: .4rem;
+    padding: 1rem;
+    border-left: 6px solid var(--fest-highlight);
+    border-radius: .8rem;
+    background: #FFFBEB;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+}
+.enq-letter-won { margin-top: 1rem; font-weight: 800; color: #374151; }
+.enq-letter-won b {
+    display: inline-grid;
+    width: 2.6rem;
+    height: 2.8rem;
+    margin-left: .3rem;
+    place-items: center;
+    border-radius: .6rem;
+    background: var(--fest-highlight);
+    color: var(--fest-highlight-text);
+    font-family: var(--fest-display);
+    font-weight: 400;
+    font-size: 1.7rem;
+    vertical-align: middle;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--fest-highlight);
+}
+
+/* --- Carnet des suspects --- */
+.enq-suspects { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .8rem; }
+.enq-suspect {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+    padding: .4rem .25rem .55rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 1rem;
+    background: #fff;
+    line-height: 1.1;
+    transition: opacity .2s ease, filter .2s ease;
+}
+.enq-suspect b { font-size: .9rem; }
+.enq-suspect small { font-size: .65rem; color: #6B7280; }
+.enq-suspect-art { width: 100%; max-width: 82px; height: auto; }
+.enq-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem; }
+.enq-tags span { padding: .05rem .3rem; border-radius: 9999px; background: #F3F4F6; font-size: .6rem; font-weight: 800; white-space: nowrap; }
+.enq-suspect.is-crossed { opacity: .45; filter: grayscale(1); }
+.enq-suspect.is-crossed::after {
+    content: "";
+    position: absolute;
+    inset: 12% 10%;
+    background:
+        linear-gradient(45deg, transparent calc(50% - 3px), #E3262E calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)),
+        linear-gradient(-45deg, transparent calc(50% - 3px), #E3262E calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px));
+}
+.enq-suspect.is-dim { opacity: .55; }
+.enq-suspect.is-culprit { border-color: var(--fest-accent); background: #FFF5F5; }
+.enq-clues { display: grid; gap: .5rem; list-style: none; }
+.enq-clues li { padding: .7rem .85rem; border-radius: .8rem; background: #F9FAFB; }
+.enq-clues p { margin-top: .2rem; font-size: .92rem; line-height: 1.4; }
+
+/* --- Fin --- */
+.enq-culprit { display: flex; justify-content: center; margin: .6rem 0; }
+.enq-culprit-art { width: 130px; height: auto; animation: enqWiggle 2s ease-in-out infinite; transform-origin: 50% 100%; }
+.enq-scramble { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: 1rem; }
+.enq-scramble span {
+    display: grid;
+    min-width: 2.6rem;
+    padding: .3rem .2rem;
+    place-items: center;
+    border-radius: .6rem;
+    background: var(--fest-highlight);
+    color: var(--fest-highlight-text);
+}
+.enq-scramble b { font-family: var(--fest-display); font-weight: 400; font-size: 1.6rem; line-height: 1; }
+.enq-scramble i { font-style: normal; font-size: .65rem; font-weight: 900; }
+.enq-reward {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border: 3px dashed var(--fest-accent);
+    border-radius: 1.2rem;
+    background: #FFF5F5;
+    color: var(--fest-accent);
+    font-family: var(--fest-display);
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+.enq-secret { margin-top: .9rem; padding: .8rem 1rem; border-radius: 1rem; background: #1E2A5A; color: #fff; font-weight: 800; line-height: 1.4; }
+.enq-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.enq-confetti span { position: absolute; top: -2rem; font-size: 1.4rem; animation: enqConfetti 2.8s linear infinite; }
+
+/* --- Page des moniteurs --- */
+.enq-check { margin-top: 1rem; padding: .9rem 1rem; border-radius: 1rem; background: #DCFCE7; color: #14532D; }
+.enq-check--ko { background: #FEE2E2; color: #7F1D1D; }
+.enq-check ul { margin-top: .4rem; padding-left: 1.2rem; list-style: disc; }
+
+/* =====================================================================
+   Mini-jeux
+   ===================================================================== */
+.enq-game { touch-action: manipulation; }
+.enq-dots { display: flex; justify-content: center; gap: .4rem; margin-top: .6rem; }
+.enq-dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #D1D5DB; background: #F3F4F6; }
+.enq-dots span.is-on { border-color: #fff; background: var(--fest-highlight); box-shadow: 0 0 8px rgba(255, 201, 60, .9); }
+.enq-status { font-weight: 900; color: var(--fest-primary-dark); min-height: 1.5em; }
+
+/* Cadenas à dessins */
+.enq-slots { display: flex; justify-content: center; gap: .5rem; }
+.enq-slots span {
+    display: grid;
+    width: 3.4rem;
+    height: 3.4rem;
+    place-items: center;
+    border: 3px dashed #D1D5DB;
+    border-radius: .9rem;
+    font-size: 2rem;
+}
+.enq-slots span.is-filled { border-style: solid; border-color: var(--fest-primary); background: var(--fest-track); }
+.enq-slots.is-ok span { border-color: var(--fest-highlight); background: #FFF8E1; }
+.enq-keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: 1rem; }
+.enq-keypad button {
+    aspect-ratio: 1;
+    border: 3px solid #E5E7EB;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 5px 0 #D1D5DB;
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+}
+.enq-keypad button:active { transform: translateY(4px); box-shadow: 0 1px 0 #D1D5DB; }
+
+/* Mission en vrai et coup de pouce */
+.enq-mission {
+    margin-top: 1rem;
+    padding: .9rem 1rem;
+    border-radius: 1rem;
+    background: #1E2A5A;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+}
+.enq-mission-label { margin-bottom: .2rem; color: var(--fest-highlight); font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.enq-hint { margin-top: 1rem; padding: .6rem .9rem; border-radius: .9rem; background: #FFF8E1; color: #5B4200; text-align: left; }
+.enq-hint summary { cursor: pointer; font-weight: 900; }
+.enq-hint p { margin-top: .4rem; line-height: 1.45; }
+.enq-oops + .enq-hint { margin-top: .6rem; }
+
+/* Registre et quiz */
+.enq-register { width: 100%; border-collapse: collapse; font-size: .85rem; text-align: left; }
+.enq-register th { padding: .4rem; background: #B3121B; color: #fff; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.enq-register td { padding: .45rem .4rem; border-bottom: 1px solid #E5E7EB; vertical-align: top; }
+.enq-register tbody tr:nth-child(odd) { background: #FFF8F8; }
+.enq-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.enq-choice { padding: .8rem; border: 3px solid #E5E7EB; border-radius: 1rem; background: #fff; box-shadow: 0 4px 0 #D1D5DB; font-weight: 900; font-size: 1.05rem; }
+.enq-choice.is-ok { border-color: var(--fest-primary); background: var(--fest-track); }
+.enq-choice.is-wrong { opacity: .35; text-decoration: line-through; }
+
+@keyframes enqWiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-4px); } }
+@keyframes enqFly { 0%, 100% { transform: translate(-6%, 8px) rotate(-5deg); } 50% { transform: translate(6%, -8px) rotate(-2deg); } }
+@keyframes enqConfetti { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(900px) rotate(360deg); } }
+@keyframes enqPop { from { transform: scale(.4); } 60% { transform: scale(1.4); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .enq-cast-art, .enq-temoin, .enq-culprit-art, .enq-sleigh-art, .enq-confetti span { animation: none !important; }
+}
+
+/* --- Choix « Seul » ou « En équipe » --- */
+.enq-modes { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin-top: 1rem; padding: .3rem; border-radius: 1.1rem; background: #F3F4F6; }
+.enq-modes button { padding: .7rem .5rem; border-radius: .85rem; color: #6B7280; font-family: var(--fest-display); font-size: 1.2rem; }
+.enq-modes button.is-on { background: #fff; color: var(--fest-primary-dark); box-shadow: 0 2px 8px rgba(0, 0, 0, .12), inset 0 0 0 2px var(--fest-primary); }
+
+/* --- Plusieurs grimpeurs pour un atelier (pistes d'empreintes) --- */
+.enq-climbers { display: grid; gap: .4rem; margin: .6rem 0; }
+.enq-climbers li { padding: .6rem .9rem; border-radius: .9rem; background: var(--fest-track); font-size: 1.05rem; }
+.enq-climbers b { font-family: var(--fest-display); font-weight: 400; font-size: 1.3rem; color: var(--fest-primary-dark); }

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le sabotage du traîneau · Climb Up</title>
+    <!-- Enquête du goûter de Noël (6 – 13 ans), ouverte par QR code. Textes : js/enquete/story.js
+         Solutions et vérification pour les moniteurs : noel-enquete.html?moniteurs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/enquete.css">
+</head>
+<body class="antialiased">
+    <div class="app-shell theme-christmas fest-skin relative min-h-screen">
+        <div id="enq-decor" class="seasonal-decor" aria-hidden="true"></div>
+        <header class="app-header fest-header px-4 py-3 flex items-center justify-between gap-3">
+            <span class="fest-logo truncate text-lg sm:text-xl">🕵️ Le sabotage du traîneau</span>
+            <span id="enq-count" class="fest-badge shrink-0 rounded-full px-3 py-1 font-black"></span>
+            <div id="enq-garland"></div>
+        </header>
+        <main id="enq-main" class="enq-main app-main"></main>
+    </div>
+
+    <!-- Le décor et le traîneau viennent du skin Noël de l'application, les lutins du jeu des 3 – 5 ans. -->
+    <script defer src="js/render/themes.js"></script>
+    <script defer src="js/noel/art.js"></script>
+    <script defer src="js/enquete/story.js"></script>
+    <script defer src="js/enquete/art.js"></script>
+    <script defer src="js/enquete/jeux.js"></script>
+    <script defer src="js/enquete/game.js"></script>
+</body>
+</html>

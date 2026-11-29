@@ -89,6 +89,26 @@ Page indépendante ouverte par QR code : « La mission des lutins farceurs », p
   - Les PDF sont dans `impressions/` : empreintes au sol (4 par feuille A4), grelots recto-verso (jetons de 50 mm, 12 par feuille, recto puis verso pour chaque dessin, grille centrée pour que le verso tombe derrière le recto), affiches des 7 jeux et fiche d'installation.
   - Pour les régénérer après une modification des textes : `msedge --headless=new --no-pdf-header-footer --virtual-time-budget=6000 --print-to-pdf=<fichier> "file:///…/impressions/imprimer.html?doc=…"`.
 
+## Enquête du goûter de Noël (`noel-enquete.html`)
+
+Version pour les 6 – 13 ans : « Le sabotage du traîneau ». Seuls (mode solo) ou par équipes de 2 à 4 avec un téléphone, les jeunes visitent 9 lieux dans l'ordre de leur choix (carte des lieux, un lieu « conseillé » qui alterne mur et sol), récoltent un indice et une lettre du mot de passe à chacun, rayent les suspects (les 11 moniteurs) dans un carnet, puis accusent le coupable et tapent le mot de passe.
+
+- Deux niveaux choisis au départ : `apprentis` (6 – 9 ans, bouton « Rayer dans le carnet ») et `agents` (10 – 13 ans, énigmes plus dures, indices à déduire). Chaque texte d'énigme ou d'indice a une version par niveau.
+- **Le site n'est qu'un guide** : à chaque lieu, la mission se fait en vrai dans la salle (grimper, fouiller des documents imprimés, déchiffrer). L'appli donne la mission (`enigme.enVrai`), pose la question du niveau et vérifie la réponse avant de révéler l'indice. Pas de mini-jeu sur le téléphone.
+- Lieux `mur` : pas de code à retenir. Un équipier (à tour de rôle) grimpe chercher sur le mur ce qu'il faut pour l'énigme (message codé ou télégramme dans une enveloppe au relais, morceaux de lettre dans des pochettes, lettres des boules du sapin en corde, dessins au bout des pistes d'empreintes, pages du registre en traversée), puis toute l'équipe résout l'énigme au sol. Consignes dans `grimpe` (`consigne`, `pendant`, `soloApres`, `titre`) ; `grimpe.parties` = plusieurs grimpes à tour de rôle (les 3 pistes). En solo (`equipe.solo`), les textes passent au tutoiement (`solo` dans `ENQ_REGLES`, `ENQ_GRIMPE.soloApres`). Lieux `sol` : l'énigme seule.
+- Énigmes (`enigme`) : `support` (le matériel imprimé : `message`, `etiquettes`, `boules`, `pistes`, `telegramme`, `miroir`, `lettre`, `envers`, `registre`), `materiel` (installation), et une question par niveau (`type` : `mot`, `nombre`, `choix`, `symboles`, avec `reponse` et `aide`). Le matériel est généré depuis `story.js` (message codé, morse, lettres rouges de la lettre, boules, cartes des pistes, message à l'envers) ; seuls `ENQ_ETIQUETTES` et `ENQ_REGISTRE` sont des données à garder cohérentes à la main avec leurs questions.
+- Indices : `alibi` (innocente des suspects), `preuve` (`critere` sur les accessoires `tete`/`badge` portés par les moniteurs le jour J), `mobile`.
+- Fichiers :
+  - `js/enquete/story.js` : tous les textes, suspects, accessoires, lieux, codes, coupable (`ENQ_COUPABLE`) et mot de passe (une lettre par lieu, dans l'ordre de `ENQ_LIEUX`). C'est le fichier à modifier.
+  - `js/enquete/art.js` : portraits SVG des moniteurs (look réglable dans `ENQ_SUSPECTS`).
+  - `js/enquete/jeux.js` : outils (texte, sons) et saisie des réponses (`enqReponse`, `enqCodePad`).
+  - `js/enquete/game.js` : le moteur (écrans, sauvegarde, carnet, vérification).
+  - `css/enquete.css` : le style.
+- Réutilise `js/render/themes.js` (décor, traîneau), `js/noel/art.js` (lutins, Père Noël) et le skin Noël de `css/styles.css`. Pas de Firebase : progression dans `localStorage` (`climbup_noel_enquete_v1`).
+- `noel-enquete.html?moniteurs` : vérifie que l'enquête n'a qu'une solution (à refaire après toute modification de `story.js`) et affiche tous les codes et réponses.
+- Documents : `impressions/imprimer.html?doc=enquete-panneaux|enquete-guide|enquete-dossiers|enquete-badges|enquete-installation|affiche-enquete` (PDF 7 à 12 dans `impressions/` : le 11 est le guide des ateliers pour l'équipe, le 12 les panneaux à poser sur chaque atelier pour les joueurs, sans les réponses) ; `enquete-dossiers&lieu=registre` pour un seul lieu.
+- Pas d'écharpe ni de guirlande comme accessoire (risque avec le système d'assurage) : seulement des bonnets, serre-têtes et badges.
+
 ## Firestore
 
 Collections et documents : `users`, `archivedUsers`, `leaderboards/allTime`, `appConfig/main`, `workshopImages`, `rewardImages`, `rewardReceptionDays`, `adminObservations`.

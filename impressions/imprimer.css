@@ -220,3 +220,289 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1B
 }
 .xmas-ground-trees { position: absolute; left: 0; right: 0; bottom: 18mm; display: flex; justify-content: space-between; padding: 0 12mm; font-size: 16mm; }
 .page--xmas .xmas-url { position: absolute; left: 0; right: 0; bottom: 8mm; color: #9CA3AF; }
+
+/* =====================================================================
+   Enquête « Le sabotage du traîneau » (6 – 13 ans)
+   ===================================================================== */
+
+
+/* --- Badges des moniteurs (jetons de 50 mm) --- */
+.badge { box-shadow: inset 0 0 0 2.6mm var(--badge), inset 0 0 0 3.4mm #fff, inset 0 0 0 4mm var(--badge); background: #fff; }
+.badge--etoile { --badge: #E0A800; background: radial-gradient(circle, #fff 55%, #FFF3C4); }
+.badge--sapin { --badge: #12A150; background: radial-gradient(circle, #fff 55%, #DCFCE7); }
+.badge--flocon { --badge: #2563EB; background: radial-gradient(circle, #fff 55%, #DBEAFE); }
+.badge-emoji { font-size: 26mm; line-height: 1; }
+.badge-label { margin-top: 1mm; font-size: 3mm; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--badge); }
+
+/* --- Fiche d'installation --- */
+.page--install { padding-top: 20mm; }
+.page--install .poster-title { font-size: 12mm; }
+.recap-code { font-size: 5mm; white-space: nowrap; }
+.install-title { margin: 6mm 0 1mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 7mm; color: #0B6B36; text-align: left; }
+.install-count { margin: 0 0 2mm; font-size: 3.4mm; color: #4B5563; text-align: left; }
+.install-suspects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.install-suspect { display: flex; flex-direction: column; align-items: center; padding: 3mm; border: .3mm solid #E5E7EB; border-radius: 4mm; font-size: 4mm; line-height: 1.3; }
+.install-suspect b { font-size: 5mm; }
+.install-suspect.is-culprit { border: .6mm solid #E3262E; background: #FFF5F5; }
+.install-suspect-art { width: 30mm; height: auto; }
+.page--install .recap-notes { margin-top: 6mm; font-size: 4.2mm; }
+
+/* --- Affiche d'entrée de l'enquête --- */
+.enquete-suspects { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 1mm; margin: 6mm 0 0; }
+.enquete-suspect { width: 30mm; height: auto; }
+.enquete-question {
+    display: grid;
+    width: 30mm;
+    height: 34mm;
+    place-items: center;
+    border-radius: 50% 50% 6mm 6mm;
+    background: #1E2A5A;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 22mm;
+    color: #FFC93C;
+}
+
+/* --- Dossiers à fouiller en vrai --- */
+.page--dossier { padding: 14mm 14mm 12mm; }
+.dossier-install { margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: .3mm dashed #D1D5DB; font-size: 3mm; color: #9CA3AF; }
+.dossier-title { margin: 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 12mm; color: #E3262E; text-align: center; }
+.dossier-subtitle { margin: 8mm 0 3mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 7mm; color: #0B6B36; text-align: center; }
+.dossier-intro { margin: 3mm auto 6mm; max-width: 165mm; font-size: 4.6mm; font-weight: 700; line-height: 1.4; text-align: center; color: #374151; }
+
+/* Message codé */
+.cipher-message { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5mm 9mm; margin: 0 0 5mm; padding: 6mm; border-radius: 5mm; }
+.cipher-message b { flex-basis: 100%; text-align: center; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 6mm; }
+.cipher-message--vert { background: #DCFCE7; box-shadow: inset 0 0 0 1mm #12A150; }
+.cipher-message--vert b { color: #0B6B36; }
+.cipher-message--rouge { background: #FEE2E2; box-shadow: inset 0 0 0 1mm #E3262E; }
+.cipher-message--rouge b { color: #B3121B; }
+.cipher-word { display: flex; gap: 1.5mm; }
+.cipher-word span { display: grid; width: 15mm; height: 15mm; place-items: center; border-radius: 2.5mm; background: #fff; font-size: 10mm; }
+.cipher-key { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2mm; }
+.cipher-key span { display: flex; align-items: center; justify-content: center; gap: 2mm; padding: 1.5mm; border: .3mm solid #E5E7EB; border-radius: 2mm; }
+.cipher-key i { font-style: normal; font-size: 8mm; }
+.cipher-key b { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 7mm; color: #1E2A5A; }
+
+/* Étiquettes */
+.tags { display: grid; grid-template-columns: 1fr 1fr; }
+.tag { position: relative; height: 38mm; padding: 4mm 6mm 3mm 16mm; border: .3mm dashed #9CA3AF; font-size: 4mm; line-height: 1.35; background: linear-gradient(135deg, #FFFBEB, #fff); }
+.tag p { margin: 0; }
+.tag-hole { position: absolute; left: 5mm; top: 50%; width: 5mm; height: 5mm; margin-top: -2.5mm; border-radius: 50%; border: .6mm solid #B57F1F; }
+.tag-for { font-family: 'Segoe Print', 'Bradley Hand', cursive; font-size: 4.6mm; }
+.tag-sign { margin-top: 1.5mm !important; font-size: 3.6mm; color: #4B5563; }
+
+/* Boules du sapin */
+.baubles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9mm 6mm; justify-items: center; margin-top: 8mm; }
+.bauble { position: relative; display: grid; width: 62mm; height: 62mm; place-items: center; align-content: center; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .55), transparent 40%), var(--bauble); outline: .3mm dashed #9CA3AF; outline-offset: 2mm; color: #fff; }
+.bauble-cap { position: absolute; top: -5mm; left: calc(50% - 6mm); width: 12mm; height: 7mm; border-radius: 1.5mm; background: #D4A017; }
+.bauble b { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 30mm; line-height: 1; text-shadow: 0 1mm 0 rgba(0, 0, 0, .25); }
+.bauble i { font-style: normal; font-weight: 900; font-size: 6mm; }
+
+/* Télégramme */
+.telegram { margin-top: 6mm; padding: 8mm; border: .6mm solid #92400E; border-radius: 2mm; background: #FEF3C7; font-family: 'Courier New', monospace; }
+.telegram-head { margin: 0 0 6mm; font-weight: 900; font-size: 4.4mm; letter-spacing: .12em; text-align: center; }
+.telegram-line { margin-bottom: 6mm; }
+.telegram-line b { display: block; margin-bottom: 2mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 6mm; }
+.telegram-line--vert b { color: #0B6B36; }
+.telegram-line--rouge b { color: #B3121B; }
+.telegram-line div { display: flex; flex-wrap: wrap; gap: 3mm 10mm; font-size: 10mm; font-weight: 900; }
+.telegram-foot { margin: 0; font-size: 3.6mm; text-align: center; }
+.morse-key { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5mm; }
+.morse-key span { display: flex; justify-content: space-between; padding: 1.5mm 3mm; border-radius: 1.5mm; background: #F3F4F6; font-family: 'Courier New', monospace; font-size: 5mm; font-weight: 900; }
+.morse-key b { color: #E3262E; }
+
+/* Message en miroir */
+.mirror { display: grid; min-height: 200mm; place-items: center; padding: 10mm; border-radius: 6mm; background: linear-gradient(160deg, #E0F2FE, #BAE6FD); box-shadow: inset 0 0 0 1.5mm #7DD3FC; }
+.mirror p { margin: 0; transform: scaleX(-1); font-family: 'Segoe Print', 'Bradley Hand', cursive; font-size: 10mm; font-weight: 700; line-height: 1.5; color: #1E3A8A; text-align: left; }
+
+/* Lettre déchirée */
+.torn-letter { display: grid; gap: 0; margin-top: 4mm; }
+.torn-strip { margin: 0; padding: 7mm 8mm; border-top: .4mm dashed #9CA3AF; background: #FFFDF5; font-family: 'Segoe Print', 'Bradley Hand', cursive; font-size: 8mm; line-height: 1.3; }
+.torn-strip:last-child { border-bottom: .4mm dashed #9CA3AF; }
+.torn-strip b { color: #E3262E; font-weight: 900; }
+
+
+/* Registre des cordes */
+.page--register-cover { display: grid; grid-template-rows: auto 1fr; }
+.register-cover { display: grid; place-content: center; justify-items: center; gap: 4mm; margin: 10mm; border: 2mm solid #8E0E14; border-radius: 4mm; background: #B3121B; color: #fff; text-align: center; }
+.register-cover p { margin: 0; font-size: 6mm; font-weight: 900; letter-spacing: .3em; text-transform: uppercase; }
+.register-cover h1 { margin: 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 24mm; line-height: 1; }
+.register-cover span { font-size: 6mm; }
+.register-cover small { margin-top: 20mm; font-size: 4mm; opacity: .8; }
+.register-page { margin: 0; font-size: 3.4mm; color: #9CA3AF; text-align: right; }
+.register-night { margin: 2mm 0 6mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 10mm; color: #8E0E14; }
+.register-table { width: 100%; border-collapse: collapse; font-size: 5mm; }
+.register-table th { padding: 2.5mm; border: .3mm solid #9CA3AF; background: #FEE2E2; text-align: left; }
+.register-table td { height: 12mm; padding: 0 2.5mm; border: .3mm solid #D1D5DB; }
+.register-sign { font-family: 'Segoe Print', 'Bradley Hand', cursive; font-size: 5.4mm; color: #1E3A8A; }
+.register-notes { margin-top: 6mm; padding: 4mm; border: .3mm solid #D1D5DB; border-radius: 2mm; font-size: 4.4mm; }
+.register-notes span { font-family: 'Segoe Print', 'Bradley Hand', cursive; color: #1E3A8A; }
+.page--install .recap { font-size: 2.9mm; }
+.page--install .recap td { padding: 1.4mm 1.5mm; line-height: 1.3; }
+.page--install .recap small { font-size: 2.6mm; }
+.page--install .recap-num { font-size: 5mm; }
+.page--install .recap-code { font-size: 3.6mm; }
+
+/* --- Guide des ateliers (pour l'équipe) --- */
+.page--guide { padding: 18mm 15mm 12mm; font-size: 3.9mm; line-height: 1.45; }
+.guide-kicker { margin: 0 0 2mm; font-size: 3.2mm; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: #0B6B36; }
+.guide-title { margin: 0 0 4mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 11mm; line-height: 1.1; color: #E3262E; }
+.guide-lead { margin: 0 0 5mm; font-size: 4.6mm; font-weight: 600; }
+.guide-h2 { margin: 6mm 0 2.5mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 6.4mm; color: #0B6B36; }
+.guide-text { margin: 0 0 3mm; }
+.guide-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.guide-box { padding: 3.5mm 4.5mm; border-radius: 3mm; background: #F3F4F6; }
+.guide-box h2 { margin: 0 0 1.5mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 5mm; color: #1E2A5A; }
+.guide-box ul { margin: 0; padding-left: 4.5mm; }
+.guide-box li { margin-bottom: 1mm; }
+.guide-box p { margin: 0 0 1.5mm; }
+.guide-box--mur { background: #FEF2F2; box-shadow: inset 0 0 0 .5mm #FCA5A5; }
+.guide-box--sol { background: #ECFDF5; box-shadow: inset 0 0 0 .5mm #6EE7B7; }
+.guide-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 2mm; }
+.guide-steps li { display: flex; gap: 3mm; align-items: flex-start; }
+.guide-steps > li > b { display: grid; flex: 0 0 7mm; height: 7mm; place-items: center; border-radius: 50%; background: #E3262E; color: #fff; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 4mm; }
+.guide-list { margin: 0 0 3mm; padding-left: 5mm; }
+.guide-list li { margin-bottom: 1.2mm; }
+.guide-secret { margin: 3mm 0; padding: 3mm 4mm; border-radius: 3mm; background: #1E2A5A; color: #fff; }
+.guide-table { width: 100%; border-collapse: collapse; margin-bottom: 3mm; }
+.guide-table td { padding: 1.8mm 2.5mm; border-bottom: .3mm solid #E5E7EB; vertical-align: top; }
+.guide-table td:first-child { width: 18mm; white-space: nowrap; color: #E3262E; }
+.guide-safety { margin-top: 5mm; padding: 3.5mm 4.5mm; border-radius: 3mm; background: #FEE2E2; box-shadow: inset 0 0 0 .6mm #F87171; color: #7F1D1D; }
+.guide-safety > b { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 5mm; }
+.guide-safety ul { margin: 1.5mm 0 0; padding-left: 4.5mm; }
+
+.guide-atelier-head { display: flex; align-items: center; gap: 4mm; margin: 1mm 0 4mm; padding-bottom: 3mm; border-bottom: .5mm solid #E5E7EB; }
+.guide-num { display: grid; flex: 0 0 16mm; height: 16mm; place-items: center; border-radius: 50%; background: #E3262E; color: #fff; font-family: 'Lilita One', sans-serif; font-size: 9mm; }
+.guide-atelier-head h1 { margin: 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 9.5mm; line-height: 1.1; color: #E3262E; }
+.guide-atelier-head p { margin: 1.5mm 0 0; font-weight: 700; color: #374151; }
+.guide-atelier-head > div:nth-child(2) { flex: 1; }
+.guide-tag { display: inline-block; margin-right: 2mm; padding: .5mm 2.5mm; border-radius: 99mm; font-size: 3.2mm; font-weight: 900; }
+.guide-tag--mur { background: #FEE2E2; color: #B3121B; }
+.guide-tag--sol { background: #DCFCE7; color: #0B6B36; }
+.guide-temoin { display: flex; flex-direction: column; align-items: center; width: 26mm; text-align: center; }
+.guide-temoin-art { width: 20mm; height: auto; }
+.guide-temoin small { font-size: 2.8mm; font-weight: 700; color: #6B7280; }
+.guide-section { margin-bottom: 4mm; }
+.guide-section h2 { margin: 0 0 1.5mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 5.6mm; color: #0B6B36; }
+.guide-section p { margin: 0; }
+.guide-section ul { margin: 0; padding-left: 5mm; }
+.guide-section li { margin-bottom: 1mm; }
+.guide-flow { margin: 0 0 2.5mm; padding-left: 5mm; }
+.guide-flow li { margin-bottom: 1mm; }
+.guide-q { margin: 0 0 2.5mm; padding: 2.5mm 4mm; border-left: 1.2mm solid #FFC93C; border-radius: 1.5mm; background: #FFFBEB; }
+.guide-q p { margin: 0; }
+.guide-q-level { display: inline-block; margin-bottom: 1mm; padding: .3mm 2mm; border-radius: 99mm; font-size: 2.9mm; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: #6B7280; }
+.guide-q-level--apprentis { background: #12A150; }
+.guide-q-level--agents { background: #1E2A5A; }
+.guide-answer { margin-top: 1mm !important; }
+.guide-answer b { color: #B3121B; }
+.guide-answer small { color: #6B7280; }
+.guide-help { margin-top: 1mm !important; font-size: 3.4mm; color: #5B4200; }
+.guide-cols--bottom { margin-top: 2mm; }
+.guide-letter { display: inline-grid; width: 8mm; height: 8mm; place-items: center; border-radius: 1.5mm; background: #FFC93C; color: #8E0E14; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 5mm; vertical-align: middle; }
+.guide-faq { margin: 0; }
+.guide-faq dt { margin-top: 2.5mm; font-weight: 900; color: #1E2A5A; }
+.guide-faq dd { margin: .5mm 0 0 4mm; }
+
+/* --- Panneaux des ateliers (pour les joueurs) --- */
+.page--panel {
+    padding: 16mm 14mm 12mm;
+    color: #1B1B1B;
+    background: radial-gradient(ellipse 90% 40% at 50% 0%, #F0393F, transparent 70%), linear-gradient(180deg, #D81F28, #A81017);
+}
+.panel-head { position: relative; display: flex; align-items: center; gap: 4mm; }
+.panel-num {
+    display: grid;
+    flex: 0 0 20mm;
+    height: 20mm;
+    place-items: center;
+    border: 1.2mm solid #fff;
+    border-radius: 50%;
+    background: #FFC93C;
+    color: #8E0E14;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 12mm;
+}
+.panel-kicker { margin: 0; padding: 1.5mm 4mm; border-radius: 99mm; background: #12A150; color: #fff; font-size: 4mm; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.panel-title { position: relative; margin: 4mm 0 5mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 14mm; line-height: 1.02; color: #fff; text-shadow: 0 1.6mm 0 #8E0E14; }
+.panel-card { position: relative; padding: 7mm 7mm 5mm; border-radius: 8mm; background: #fff; box-shadow: 0 5mm 14mm rgba(80, 0, 0, .35); overflow: hidden; }
+.panel-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4mm; background: repeating-linear-gradient(-45deg, #fff 0 3mm, #E3262E 3mm 6mm); }
+.panel-story { display: flex; align-items: center; gap: 6mm; }
+.panel-temoin { flex: 0 0 28mm; width: 28mm; height: auto; }
+.panel-story p { margin: 0; font-size: 5.2mm; font-weight: 800; line-height: 1.35; }
+.panel-steps { display: grid; gap: 3mm; margin-top: 5mm; }
+.panel-step { display: flex; gap: 4mm; align-items: flex-start; padding: 3mm 4.5mm; border-radius: 5mm; background: #F3F4F6; }
+.panel-step > b {
+    display: grid;
+    flex: 0 0 11mm;
+    height: 11mm;
+    place-items: center;
+    border-radius: 50%;
+    background: #E3262E;
+    color: #fff;
+    font-family: 'Lilita One', sans-serif;
+    font-weight: 400;
+    font-size: 6.5mm;
+}
+.panel-step div { font-size: 4.5mm; line-height: 1.38; }
+.panel-step strong { display: block; margin-bottom: .8mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 5.6mm; color: #0B6B36; }
+.panel-step--climb { background: #FEF2F2; box-shadow: inset 0 0 0 .6mm #FCA5A5; }
+.panel-reward { margin: 5mm 0 0; padding: 3mm; border: .7mm dashed #E3262E; border-radius: 4mm; background: #FFF5F5; color: #B3121B; font-family: 'Lilita One', sans-serif; font-size: 6mm; text-align: center; }
+.panel-safety { position: relative; display: flex; gap: 4mm; align-items: center; margin-top: 5mm; padding: 3mm 5mm; border: 1mm solid #FFC93C; border-radius: 5mm; background: #1E2A5A; color: #fff; }
+.panel-safety span { font-size: 12mm; }
+.panel-safety p { margin: 0; font-size: 4.4mm; line-height: 1.4; }
+.panel-safety b { color: #FFC93C; }
+.panel-reset { position: relative; margin: 4mm 0 0; padding: 3mm 5mm; border-radius: 4mm; background: rgba(255, 255, 255, .92); font-size: 4.6mm; font-weight: 800; }
+.panel-footer { position: absolute; left: 0; right: 0; bottom: 6mm; margin: 0; font-size: 3.4mm; color: rgba(255, 255, 255, .8); text-align: center; }
+
+/* --- Matériel à emporter du mur (exemplaires pour les enveloppes du relais) --- */
+.carry-cards { display: grid; gap: 4mm; }
+.carry-card { padding: 4mm 5mm; border: .4mm dashed #9CA3AF; border-radius: 3mm; }
+.carry-card .cipher-message { margin-bottom: 2.5mm; padding: 3mm; gap: 2.5mm 6mm; }
+.carry-card .cipher-message b { font-size: 4.6mm; }
+.carry-card .cipher-word span { width: 10.5mm; height: 10.5mm; font-size: 7mm; }
+.carry-card-head { margin: 0 0 2.5mm; font-size: 3.4mm; font-weight: 900; text-align: center; color: #6B7280; }
+.cipher-key--big { grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.cipher-key--big span { padding: 3mm; }
+.cipher-key--big i { font-size: 13mm; }
+.cipher-key--big b { font-size: 11mm; }
+.telegram--card { margin-top: 0; padding: 5mm 6mm; border-style: dashed; }
+.telegram--card .telegram-head { margin-bottom: 3mm; }
+.telegram--card .telegram-line { margin-bottom: 3mm; }
+.telegram--card .telegram-line div { font-size: 8mm; }
+.morse-key--big { gap: 3mm; }
+.morse-key--big span { padding: 4mm 5mm; font-size: 8mm; }
+
+/* --- Pistes d'empreintes sur le mur --- */
+.trail-cards { display: grid; gap: 6mm; margin-top: 4mm; }
+.trail-card { display: flex; align-items: center; justify-content: space-between; height: 70mm; padding: 0 12mm; border: 3mm solid var(--trail); border-radius: 6mm; }
+.trail-card p { margin: 0; font-family: 'Lilita One', sans-serif; font-size: 10mm; color: var(--trail); }
+.trail-card span { font-size: 45mm; line-height: 1; }
+.wall-prints { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8mm; justify-items: center; margin-top: 8mm; }
+.wall-print { width: 38mm; padding: 3mm; outline: .3mm dashed #D1D5DB; }
+.wall-print svg { display: block; width: 100%; height: auto; }
+
+/* --- Message à lire la tête à l'envers --- */
+.upside { display: grid; min-height: 205mm; place-items: center; padding: 10mm; border: 2mm solid #1E2A5A; border-radius: 6mm; background: #FFFBEB; }
+.upside p { margin: 0; transform: rotate(180deg); font-family: 'Segoe Print', 'Bradley Hand', cursive; font-size: 11mm; font-weight: 700; line-height: 1.4; color: #1E2A5A; }
+.upside b { font-family: 'Lilita One', sans-serif; font-size: 17mm; color: #E3262E; }
+.floor-hands { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 10mm; }
+.floor-hands div { display: flex; flex-direction: column; align-items: center; gap: 4mm; padding: 6mm; outline: .4mm dashed #9CA3AF; }
+.floor-hands svg { width: 75mm; height: auto; }
+.floor-hands span { font-family: 'Lilita One', sans-serif; font-size: 7mm; color: #1E2A5A; }
+/* Panneaux : un peu plus serrés pour les ateliers d'escalade (3 étapes + sécurité). */
+.page--panel { padding-top: 13mm; }
+.page--panel .panel-title { margin: 3mm 0 4mm; font-size: 13mm; }
+.page--panel .panel-card { padding: 6mm 6mm 4mm; }
+.page--panel .panel-story p { font-size: 4.8mm; }
+.page--panel .panel-temoin { flex-basis: 24mm; width: 24mm; }
+.page--panel .panel-steps { gap: 2.5mm; margin-top: 4mm; }
+.page--panel .panel-step div { font-size: 4.2mm; }
+.page--panel .panel-step strong { font-size: 5.2mm; }
+.page--panel .panel-reward { margin-top: 4mm; font-size: 5.4mm; }
+.page--panel .panel-safety { margin-top: 4mm; }
+.page--panel .panel-safety p { font-size: 4.1mm; }
+.carry-cards { gap: 3mm; }
+.carry-card { padding: 3mm 4mm; }
+.carry-card .cipher-message { margin-bottom: 2mm; padding: 2.5mm; }
+.carry-card .cipher-word span { width: 9.5mm; height: 9.5mm; font-size: 6.4mm; }

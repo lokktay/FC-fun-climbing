@@ -52,7 +52,7 @@ const NOEL_SYMBOLES = {
 const NOEL_INTRO = {
     titre: 'La mission des lutins farceurs',
     texte: [
-        'Cette nuit, le Père Noël a prêté la salle Fun Climbing à ses trois lutins, pour qu’ils s’entraînent à grimper… dans les cheminées !',
+        'Cette nuit, le Père Noël a prêté la salle Climb Up à ses trois lutins, pour qu’ils s’entraînent à grimper… dans les cheminées !',
         'Mais Pépin, Grelot et Paillette ont fait plein de bêtises. Et le pire : ils ont caché les 7 grelots magiques du traîneau ! Sans eux, le traîneau ne pourra pas voler.',
         'Tu veux bien nous aider à tout réparer ?'
     ]
