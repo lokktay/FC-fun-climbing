@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan du mur · Le sabotage du traîneau</title>
+    <!--
+        Plan pour répartir les ateliers de l'enquête sur le mur (photo : mur.jpg).
+        On glisse chaque étiquette à sa place ; les positions restent dans ce navigateur
+        (localStorage). « Imprimer » sort le plan en A4 paysage.
+        Les ateliers viennent de js/enquete/story.js.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+    <style>
+        @page { size: A4 landscape; margin: 8mm; }
+        * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; color: #1B1B1B; background: #F3F4F6; }
+        .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; background: #0B6B36; color: #fff; }
+        .bar h1 { margin: 0 auto 0 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 24px; }
+        .bar button { padding: 8px 14px; border: 0; border-radius: 10px; background: #fff; color: #0B6B36; font-weight: 800; cursor: pointer; }
+        .bar button.danger { background: #FEE2E2; color: #8E0E14; }
+        .help { margin: 12px 16px 0; color: #4B5563; font-size: 14px; }
+        .layout { display: grid; gap: 14px; padding: 12px 16px 24px; }
+        .side { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; align-items: start; }
+        .legend { margin-top: 0 !important; }
+        .stage { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0, 0, 0, .2); background: #000; touch-action: none; }
+        .stage img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .side h2 { margin: 0 0 8px; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 18px; color: #0B6B36; }
+        .tray { display: grid; gap: 8px; min-height: 60px; padding: 10px; border: 2px dashed #9CA3AF; border-radius: 12px; background: #fff; }
+        .tray:empty::after { content: "Tous les ateliers sont placés ✅"; color: #6B7280; font-size: 13px; }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px 5px 5px;
+            border: 3px solid #fff;
+            border-radius: 999px;
+            background: var(--tag);
+            color: #fff;
+            font-weight: 800;
+            font-size: 13px;
+            line-height: 1.1;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            white-space: nowrap;
+        }
+        .tag b { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #fff; color: var(--tag); font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 16px; }
+        .tag--mur { --tag: #E3262E; }
+        .tag--sol { --tag: #12A150; }
+        .tray { grid-template-columns: 1fr 1fr; }
+        /* Sur la photo : étiquette compacte (numéro + icône), le nom s'affiche au survol. */
+        .stage .tag { position: absolute; transform: translate(-50%, -50%); gap: 3px; padding: 2px 6px 2px 2px; border-width: 2px; font-size: 12px; }
+        .stage .tag b { width: 20px; height: 20px; font-size: 13px; }
+        .stage .tag .nom { display: none; }
+        .stage .tag:hover, .tag.is-dragging { z-index: 10; }
+        .stage .tag:hover .nom, .tag.is-dragging .nom { display: inline; }
+        .codes { display: grid; gap: 4px; font-size: 13px; }
+        .codes p { margin: 0; }
+        .codes b { display: inline-grid; width: 20px; height: 20px; margin-right: 6px; place-items: center; border-radius: 50%; color: #fff; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 12px; }
+        .codes i { color: #9CA3AF; font-size: 12px; }
+        .tag.is-dragging { cursor: grabbing; opacity: .85; z-index: 10; }
+        .legend { margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: #fff; font-size: 13px; }
+        .legend p { margin: 4px 0; }
+        .legend .dot { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+        .notes { width: 100%; min-height: 90px; margin-top: 6px; padding: 8px; border: 1px solid #D1D5DB; border-radius: 8px; font: inherit; font-size: 13px; }
+        .export { width: 100%; min-height: 120px; margin-top: 8px; font-family: ui-monospace, monospace; font-size: 11px; }
+        @media print {
+            body { background: #fff; }
+            .bar, .help, .tray-block, .export-block { display: none !important; }
+            .layout { display: block; padding: 0; }
+            .stage { box-shadow: none; border-radius: 0; }
+            .side { display: block; margin-top: 3mm; }
+            .codes { display: block; columns: 3; font-size: 11px; }
+            .codes p { margin: 0 0 2px; }
+            .legend { padding: 0; }
+            .notes { border: 0; min-height: 0; padding: 0; resize: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bar">
+        <h1>🗺️ Plan du mur · Le sabotage du traîneau</h1>
+        <button type="button" onclick="window.print()">🖨️ Imprimer</button>
+        <button type="button" onclick="planExporter()">📋 Copier le plan</button>
+        <button type="button" class="danger" onclick="planReinitialiser()">↺ Tout retirer</button>
+    </div>
+    <p class="help">Glissez chaque atelier à sa place sur la photo : les ateliers d’escalade (rouges) sur leurs voies, les ateliers au sol (verts) devant le mur. Passez la souris sur une étiquette pour voir son nom ; remettez-la dans « Ateliers à placer » (sous la photo) pour la retirer. Le plan reste enregistré dans ce navigateur.</p>
+    <div class="layout">
+        <div class="stage" id="stage"><img src="mur.jpg" alt="Le mur d’escalade" /></div>
+        <aside class="side">
+            <div class="tray-block">
+                <h2>Ateliers à placer</h2>
+                <div class="tray" id="tray"></div>
+            </div>
+            <div class="legend">
+                <h2>Les ateliers</h2>
+                <div class="codes" id="codes"></div>
+                <p style="margin-top:8px"><span class="dot" style="background:#E3262E"></span>Escalade &nbsp; <span class="dot" style="background:#12A150"></span>Au sol</p>
+            </div>
+            <div class="legend">
+                <h2>Notes</h2>
+                <textarea class="notes" id="notes" placeholder="Ex. : la piste des empreintes sur les voies 3 à 5, le registre en traversée sous la partie orange…"></textarea>
+                <div class="export-block">
+                    <textarea class="export" id="export" readonly hidden></textarea>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="../js/enquete/story.js"></script>
+    <script>
+    'use strict';
+    // Positions des étiquettes en % de la photo : { idAtelier: { x, y } }.
+    const PLAN_KEY = 'climbup_plan_mur_v1';
+    const PLAN_NOTES_KEY = 'climbup_plan_mur_notes_v1';
+    const stage = document.getElementById('stage');
+    const tray = document.getElementById('tray');
+
+    function planLire() {
+        try {
+            return JSON.parse(localStorage.getItem(PLAN_KEY) || '{}') || {};
+        } catch (error) {
+            return {};
+        }
+    }
+
+    let positions = planLire();
+
+    function planSauver() {
+        localStorage.setItem(PLAN_KEY, JSON.stringify(positions));
+        planListe();
+    }
+
+    function planEtiquette(lieu, index) {
+        const tag = document.createElement('div');
+        tag.className = `tag tag--${lieu.type}`;
+        tag.dataset.id = lieu.id;
+        tag.innerHTML = `<b>${index + 1}</b><span>${lieu.icone}</span><span class="nom">${lieu.titre}</span>`;
+        tag.title = lieu.type === 'mur' ? 'Atelier d’escalade' : 'Atelier au sol';
+        tag.addEventListener('pointerdown', event => planGlisser(event, tag));
+        return tag;
+    }
+
+    function planPlacer(tag) {
+        const pos = positions[tag.dataset.id];
+        if (pos) {
+            tag.style.left = `${pos.x}%`;
+            tag.style.top = `${pos.y}%`;
+            stage.appendChild(tag);
+        } else {
+            tag.style.left = '';
+            tag.style.top = '';
+            tray.appendChild(tag);
+        }
+    }
+
+    function planGlisser(event, tag) {
+        event.preventDefault();
+        tag.setPointerCapture(event.pointerId);
+        tag.classList.add('is-dragging');
+        // Pendant le glissement, l'étiquette suit le doigt en position fixe.
+        const rect = tag.getBoundingClientRect();
+        const decalageX = event.clientX - (rect.left + rect.width / 2);
+        const decalageY = event.clientY - (rect.top + rect.height / 2);
+        document.body.appendChild(tag);
+        tag.style.position = 'fixed';
+        tag.style.transform = 'translate(-50%, -50%)';
+        const suivre = e => {
+            tag.style.left = `${e.clientX - decalageX}px`;
+            tag.style.top = `${e.clientY - decalageY}px`;
+        };
+        suivre(event);
+        const lacher = e => {
+            tag.removeEventListener('pointermove', suivre);
+            tag.removeEventListener('pointerup', lacher);
+            tag.removeEventListener('pointercancel', lacher);
+            tag.classList.remove('is-dragging');
+            tag.style.position = '';
+            tag.style.transform = '';
+            const zone = stage.getBoundingClientRect();
+            const x = e.clientX - decalageX;
+            const y = e.clientY - decalageY;
+            if (x >= zone.left && x <= zone.right && y >= zone.top && y <= zone.bottom) {
+                positions[tag.dataset.id] = {
+                    x: Math.round((x - zone.left) / zone.width * 1000) / 10,
+                    y: Math.round((y - zone.top) / zone.height * 1000) / 10
+                };
+            } else {
+                delete positions[tag.dataset.id];
+            }
+            planPlacer(tag);
+            planSauver();
+        };
+        tag.addEventListener('pointermove', suivre);
+        tag.addEventListener('pointerup', lacher);
+        tag.addEventListener('pointercancel', lacher);
+    }
+
+    // Liste des ateliers à côté du plan (et imprimée dessous) : numéro, nom, placé ou non.
+    function planListe() {
+        document.getElementById('codes').innerHTML = ENQ_LIEUX.map((lieu, index) =>
+            `<p><b style="background:${lieu.type === 'mur' ? '#E3262E' : '#12A150'}">${index + 1}</b>${lieu.icone} ${lieu.titre}${positions[lieu.id] ? '' : ' <i>· non placé</i>'}</p>`).join('');
+    }
+
+    window.planReinitialiser = () => {
+        if (!window.confirm('Retirer tous les ateliers du plan ?')) return;
+        positions = {};
+        document.querySelectorAll('.tag').forEach(planPlacer);
+        planSauver();
+    };
+
+    // Copie le plan en texte (positions en % de la photo) pour le transmettre.
+    window.planExporter = () => {
+        const texte = ENQ_LIEUX.map((lieu, index) => {
+            const pos = positions[lieu.id];
+            return `${index + 1}. ${lieu.titre} (${lieu.type}) : ${pos ? `x ${pos.x} %, y ${pos.y} %` : 'non placé'}`;
+        }).join('\n') + (notes.value.trim() ? `\n\nNotes : ${notes.value.trim()}` : '');
+        const zone = document.getElementById('export');
+        zone.hidden = false;
+        zone.value = texte;
+        zone.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(texte).catch(() => {});
+    };
+
+    const notes = document.getElementById('notes');
+    notes.value = localStorage.getItem(PLAN_NOTES_KEY) || '';
+    notes.addEventListener('input', () => localStorage.setItem(PLAN_NOTES_KEY, notes.value));
+
+    ENQ_LIEUX.forEach((lieu, index) => planPlacer(planEtiquette(lieu, index)));
+    planListe();
+    </script>
+</body>
+</html>

@@ -300,8 +300,48 @@ const ENQ_PISTES_COULEURS = [
     { nom: 'bleue', couleur: '#2563EB' }
 ];
 
+// Empreinte de main, dans le style d'une vraie main tamponnée : chaque doigt en trois
+// morceaux séparés par les plis, une paume large avec un creux, le pouce détaché,
+// et un effet d'encre (bords irréguliers, grain).
+// Dessinée comme une main droite (pouce à gauche) ; sans « mirror », on la retourne
+// pour obtenir une main gauche (pouce à droite).
+let enqMainNumero = 0;
 function enqMainSvg(color, mirror) {
-    return `<svg viewBox="0 0 60 70" style="${mirror ? 'transform:scaleX(-1)' : ''}"><ellipse cx="30" cy="48" rx="17" ry="19" fill="${color}"/><rect x="11" y="18" width="8" height="26" rx="4" fill="${color}"/><rect x="21" y="8" width="8" height="32" rx="4" fill="${color}"/><rect x="31" y="6" width="8" height="34" rx="4" fill="${color}"/><rect x="41" y="12" width="8" height="30" rx="4" fill="${color}"/><rect x="48" y="36" width="8" height="20" rx="4" fill="${color}" transform="rotate(-35 52 46)"/></svg>`;
+    enqMainNumero += 1;
+    const id = `encre-${enqMainNumero}`;
+    // Un doigt : base, milieu et bout, empilés le long de l'axe puis inclinés.
+    const doigt = (angle, x, baseY, largeur, [base, milieu, bout]) => {
+        const ecart = 1.2;
+        const yBase = baseY - base;
+        const yMilieu = yBase - ecart - milieu;
+        const yBout = yMilieu - ecart - bout;
+        return `
+            <g transform="rotate(${angle} ${x} ${baseY})">
+                <rect x="${x - largeur / 2 + 0.6}" y="${yBase}" width="${largeur - 1.2}" height="${base}" rx="${base / 2.4}"/>
+                <rect x="${x - largeur / 2}" y="${yMilieu}" width="${largeur}" height="${milieu}" rx="${largeur / 2.6}"/>
+                <rect x="${x - largeur / 2 - 0.4}" y="${yBout}" width="${largeur + 0.8}" height="${bout}" rx="${(largeur + 0.8) / 2}"/>
+            </g>`;
+    };
+    return `<svg viewBox="0 0 100 128" style="${mirror ? '' : 'transform:scaleX(-1)'}">
+        <defs>
+            <filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="${enqMainNumero}" result="forme"/>
+                <feDisplacementMap in="SourceGraphic" in2="forme" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="bords"/>
+                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="${enqMainNumero + 7}" result="bruit"/>
+                <feColorMatrix in="bruit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 7.2" result="grain"/>
+                <feComposite in="bords" in2="grain" operator="in"/>
+            </filter>
+        </defs>
+        <g fill="${color}" filter="url(#${id})">
+            ${doigt(-12, 38, 62, 10, [9, 12, 20])}
+            ${doigt(-3, 51, 60, 10.5, [10, 13, 23])}
+            ${doigt(7, 63, 62, 10, [9, 12, 20])}
+            ${doigt(25, 75, 69, 9, [7, 9, 15])}
+            <ellipse cx="17" cy="90" rx="13" ry="6.5" transform="rotate(32 17 90)"/>
+            <path d="M31 74C33 65 45 62 56 63C69 63 79 66 81 76C83 87 81 99 78 108C74 119 63 123 51 122C38 121 30 113 29 102C28 92 30 84 31 74Z"/>
+        </g>
+        <path d="M51 82C57 77 66 81 65 88C64 95 57 98 52 94C47 90 46 85 51 82Z" fill="#fff" opacity=".6" filter="url(#${id})"/>
+    </svg>`;
 }
 
 function enqDossierPistes(lieu) {
