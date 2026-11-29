@@ -1,0 +1,112 @@
+/* Mise en page A4 des documents à imprimer du jeu de Noël. */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: #E5E7EB; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1B1B1B; }
+.page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #fff;
+    page-break-after: always;
+    break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+@media screen { .page { margin: 10mm auto; box-shadow: 0 4px 20px rgba(0, 0, 0, .2); } }
+
+/* --- Empreintes --- */
+.feet-header {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+    height: 22mm;
+    padding: 0 12mm;
+    border-bottom: .3mm dashed #9CA3AF;
+    font-size: 3.6mm;
+}
+.feet-header-lutin { width: 13mm; height: auto; }
+.feet-header strong { display: block; font-size: 4.2mm; }
+.feet-header span { color: #4B5563; }
+.feet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    height: calc(297mm - 22mm);
+}
+.foot-cell { display: grid; place-items: center; border-right: .3mm dashed #D1D5DB; border-bottom: .3mm dashed #D1D5DB; }
+.foot-cell:nth-child(2n) { border-right: 0; }
+.foot-cell:nth-child(n+3) { border-bottom: 0; }
+.foot { width: 80mm; }
+.foot svg { display: block; width: 100%; height: auto; }
+
+/* --- Grelots recto-verso : jetons de 50 mm, grille centrée --- */
+.page--tokens { display: grid; place-items: center; }
+.token-grid { display: grid; grid-template-columns: repeat(3, 58mm); grid-template-rows: repeat(4, 58mm); }
+.token-cell { display: grid; place-items: center; }
+.token {
+    position: relative;
+    display: flex;
+    width: 50mm;
+    height: 50mm;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    outline: .3mm dashed #9CA3AF;
+    outline-offset: 1.5mm;
+    text-align: center;
+}
+.token--recto {
+    background: radial-gradient(circle, #fff 58%, #FFF3C4 80%, #FFE08A 100%);
+    box-shadow: inset 0 0 0 2.6mm #FFC93C, inset 0 0 0 3.2mm #E0A800;
+}
+.token-emoji { font-size: 26mm; line-height: 1; }
+.token--verso {
+    background: #fff;
+    box-shadow: inset 0 0 0 2.2mm #E3262E, inset 0 0 0 3.2mm #fff, inset 0 0 0 4mm #12A150;
+}
+.token-lutin { width: 26mm; height: auto; }
+.token--verso .noel-lutins-group { display: flex; gap: .5mm; align-items: flex-end; }
+.token--verso .noel-lutins-group .noel-lutin-mini { width: 13mm; height: auto; }
+
+/* --- Affiches et fiche d'installation --- */
+.page--poster { padding: 26mm 16mm 14mm; text-align: center; }
+.poster-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 12mm;
+    background: repeating-linear-gradient(-45deg, #fff 0 5mm, #E3262E 5mm 10mm);
+}
+.poster-kicker { margin: 0 0 2mm; font-size: 4.5mm; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; color: #0B6B36; }
+.poster-title { margin: 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 15mm; line-height: 1.05; color: #E3262E; }
+.poster-art { display: flex; justify-content: center; margin: 8mm 0 6mm; }
+.poster-lutin { width: 70mm; height: auto; }
+.poster-art .noel-lutins-group { display: flex; gap: 3mm; align-items: flex-end; }
+.poster-art .noel-lutin-mini { width: 50mm; height: auto; }
+.poster-story { margin: 0 auto; max-width: 160mm; font-size: 7mm; font-weight: 800; line-height: 1.35; }
+.poster-mission {
+    margin: 8mm auto 0;
+    max-width: 165mm;
+    padding: 5mm 7mm;
+    border: .7mm dashed #FFC93C;
+    border-radius: 5mm;
+    background: #FFF8E1;
+    font-size: 5.4mm;
+    line-height: 1.4;
+    color: #5B4200;
+}
+.poster-mission strong { display: block; margin-bottom: 1mm; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 6.5mm; color: #0B6B36; }
+.poster-footer { position: absolute; left: 0; right: 0; bottom: 8mm; margin: 0; font-size: 3.6mm; color: #9CA3AF; }
+.poster-intro { margin: 3mm 0 6mm; font-size: 4mm; color: #4B5563; }
+.recap { width: 100%; border-collapse: collapse; font-size: 3.3mm; text-align: left; }
+.recap th { padding: 2mm; background: #12A150; color: #fff; font-size: 3.2mm; }
+.recap td { padding: 2.2mm 2mm; border-bottom: .3mm solid #E5E7EB; vertical-align: top; }
+.recap small { color: #6B7280; font-size: 2.8mm; }
+.recap-num { font-family: 'Lilita One', sans-serif; font-size: 6mm; color: #E3262E; }
+.recap-emoji { font-size: 8mm; text-align: center; }
+.recap-dot { display: inline-block; width: 3mm; height: 3mm; margin-right: 1.5mm; border-radius: 50%; vertical-align: middle; }
+.recap-notes { margin: 6mm 0 0; padding-left: 6mm; text-align: left; font-size: 3.6mm; line-height: 1.5; color: #374151; }

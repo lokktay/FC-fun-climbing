@@ -1,0 +1,826 @@
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes rewardReveal {
+    0% { opacity: 0; transform: translateY(28px) scale(.82) rotate(-2deg); }
+    65% { opacity: 1; transform: translateY(-4px) scale(1.025) rotate(1deg); }
+    100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+@keyframes themeEnter {
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+.modal-animate {
+    animation: slideUp 0.3s ease-out forwards;
+}
+.reward-reveal {
+    animation: rewardReveal .7s cubic-bezier(.16, 1, .3, 1) both;
+}
+.halloween-transition {
+    animation: themeEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.shake-error {
+    animation: shake 0.4s ease-in-out;
+}
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+.challenge-color-option input:checked + span {
+    outline: 3px solid #334155;
+    outline-offset: 3px;
+    transform: scale(1.12);
+}
+.challenge-color-option input:focus-visible + span {
+    box-shadow: 0 0 0 3px white, 0 0 0 5px #64748b;
+}
+.app-shell {
+    isolation: isolate;
+    background-image: radial-gradient(ellipse at 10% 0%, rgba(124, 58, 237, 0.08), transparent 34%), radial-gradient(ellipse at 95% 35%, rgba(20, 184, 166, 0.08), transparent 32%);
+}
+.seasonal-decor {
+    position: absolute;
+    inset: 13rem 0 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.seasonal-decor > * { pointer-events: none; }
+.app-header { position: sticky; top: 0; z-index: 30; }
+.app-main { position: relative; z-index: 10; }
+.app-desktop-nav {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    padding: 1.25rem 1rem;
+}
+.app-desktop-nav button { flex: 0 0 auto; white-space: nowrap; }
+.app-mobile-nav {
+    min-height: 4.25rem;
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+}
+.app-mobile-nav button { min-width: 0; }
+.app-mobile-nav span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-category > summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    margin-left: .75rem;
+    color: #7c3aed;
+    font-size: 1.25rem;
+}
+.admin-category > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+.admin-category[open] > summary::after { content: "−"; }
+.admin-category > summary:focus-visible {
+    outline: 3px solid #8b5cf6;
+    outline-offset: 3px;
+}
+.map-intro-panel {
+    position: relative;
+    z-index: 10;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, .94);
+    padding: 1.25rem;
+    box-shadow: 0 12px 30px rgba(30, 41, 59, .08);
+}
+.map-watermark {
+    position: absolute;
+    z-index: 0;
+    width: min(68vw, 520px);
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+.map-workshop-card {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 10px 24px rgba(30, 41, 59, 0.14);
+}
+.theme-classic .map-workshop-card:hover {
+    box-shadow: 0 16px 30px rgba(76, 29, 149, 0.2);
+    transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+    .reward-reveal { animation: none !important; }
+}
+
+/* =====================================================================
+/* =====================================================================
+   SKINS FESTIFS : Noël, Halloween, Pâques
+   Un seul jeu de composants (.fest-*), une palette de variables par skin.
+   Personnages et décors dessinés en SVG dans js/render/themes.js.
+   La coquille de l'app reçoit « fest-skin theme-<skin> ».
+   Les règles sont préfixées par .fest-skin pour passer devant les classes
+   Tailwind (injectées après cette feuille).
+   ===================================================================== */
+
+/* --- Palettes --- */
+.theme-christmas {
+    --fest-primary: #12A150;
+    --fest-primary-light: #16B25A;
+    --fest-primary-dark: #0B6B36;
+    --fest-primary-deep: #064522;
+    --fest-accent: #E3262E;
+    --fest-accent-deep: #8E0E14;
+    --fest-highlight: #FFC93C;
+    --fest-highlight-text: #8E0E14;
+    --fest-shadow: rgba(80, 0, 0, .35);
+    --fest-bg-color: #B3121B;
+    --fest-bg: radial-gradient(ellipse 90% 55% at 50% 0%, #F0393F 0%, transparent 70%), linear-gradient(180deg, #D81F28 0%, #C0161E 50%, #A81017 100%);
+    --fest-band: repeating-linear-gradient(-45deg, #fff 0 9px, #E3262E 9px 18px);
+    --fest-header: linear-gradient(180deg, #16B25A 0%, #0B6B36 100%);
+    --fest-badge-text: #B3121B;
+    --fest-wire: #0B4D27;
+    --fest-bulb-1: #FFC93C; --fest-bulb-2: #fff; --fest-bulb-3: #2EE07A; --fest-bulb-4: #4FC3FF;
+    --fest-particle: #fff;
+    --fest-flake: rgba(255, 255, 255, .45);
+    --fest-progress: repeating-linear-gradient(-45deg, #E3262E 0 8px, #fff 8px 16px);
+    --fest-track: #E8F5EE;
+    --fest-cap: #fff;
+    --fest-hero-bg: linear-gradient(180deg, #9BD8F5 0%, #CDEBFA 55%, #EEF8FD 100%);
+    --fest-hero-title: #E3262E;
+    --fest-hero-title-shadow: 0 3px 0 #fff, 0 6px 0 rgba(179, 18, 27, .18);
+    --fest-hero-sub: #0B6B36;
+    --fest-hero-hill-1: #DDF0FA; --fest-hero-hill-2: #fff;
+    --fest-ground-hill-1: #DDF0FA; --fest-ground-hill-2: #fff;
+    --fest-head-1: linear-gradient(180deg, #16B25A, #0B6B36);
+    --fest-head-2: linear-gradient(180deg, #0E8442, #064522);
+    --fest-head-3: linear-gradient(180deg, #C0161E, #8E0E14);
+    --fest-head-4: linear-gradient(180deg, #FFD45E, #F2AE14);
+    --fest-head-4-text: #8E0E14;
+    --fest-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M30 26C22 14 10 12 2 16c4 2 4 6 2 8 4 0 6 3 5 6 4-2 8 0 9 3 2-4 7-5 12-7z' fill='%2312A150'/%3E%3Cpath d='M34 26c8-12 20-14 28-10-4 2-4 6-2 8-4 0-6 3-5 6-4-2-8 0-9 3-2-4-7-5-12-7z' fill='%230B6B36'/%3E%3Ccircle cx='28' cy='30' r='5' fill='%23E3262E'/%3E%3Ccircle cx='36' cy='31' r='5' fill='%23B3121B'/%3E%3Ccircle cx='32' cy='24' r='5' fill='%23FF4048'/%3E%3Ccircle cx='30.5' cy='22.5' r='1.5' fill='%23fff' opacity='.8'/%3E%3C/svg%3E");
+}
+.theme-halloween {
+    --fest-primary: #FF7A00;
+    --fest-primary-light: #FF9A3C;
+    --fest-primary-dark: #D45A00;
+    --fest-primary-deep: #7C2D12;
+    --fest-accent: #7C3AED;
+    --fest-accent-deep: #2E1065;
+    --fest-highlight: #A3E635;
+    --fest-highlight-text: #2E1065;
+    --fest-shadow: rgba(20, 0, 45, .5);
+    --fest-bg-color: #4C1D95;
+    --fest-bg: radial-gradient(ellipse 90% 55% at 50% 0%, #9D4EDD 0%, transparent 70%), linear-gradient(180deg, #7B2CBF 0%, #5A189A 50%, #3C096C 100%);
+    --fest-band: repeating-linear-gradient(-45deg, #1B1B1B 0 9px, #FF7A00 9px 18px);
+    --fest-header: linear-gradient(180deg, #FF9A3C 0%, #E65C00 100%);
+    --fest-badge-text: #5A189A;
+    --fest-wire: #1B1B1B;
+    --fest-bulb-1: #FF7A00; --fest-bulb-2: #A3E635; --fest-bulb-3: #C77DFF; --fest-bulb-4: #FFD23F;
+    --fest-particle: #FFB25B;
+    --fest-flake: rgba(20, 0, 40, .55);
+    --fest-progress: repeating-linear-gradient(-45deg, #FF7A00 0 8px, #1B1B1B 8px 16px);
+    --fest-track: #EDE9FE;
+    --fest-cap: #A3E635;
+    --fest-hero-bg: linear-gradient(180deg, #240046 0%, #5A189A 45%, #C2410C 85%, #FF8A1F 100%);
+    --fest-hero-title: #FF8A1F;
+    --fest-hero-title-shadow: 0 3px 0 #240046, 0 6px 0 rgba(0, 0, 0, .35);
+    --fest-hero-sub: #FDE68A;
+    --fest-hero-hill-1: #2B0A4A; --fest-hero-hill-2: #14052A;
+    --fest-ground-hill-1: #2B0A4A; --fest-ground-hill-2: #14052A;
+    --fest-head-1: linear-gradient(180deg, #FF9A3C, #E65C00);
+    --fest-head-2: linear-gradient(180deg, #7B2CBF, #3C096C);
+    --fest-head-3: linear-gradient(180deg, #2B2B2B, #0F0F0F);
+    --fest-head-4: linear-gradient(180deg, #BEF264, #84CC16);
+    --fest-head-4-text: #2E1065;
+    --fest-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M30 9q1-7 8-8l1 3q-5 1-5 6z' fill='%233F8F1F'/%3E%3Cellipse cx='22' cy='28' rx='14' ry='16' fill='%23D45A00'/%3E%3Cellipse cx='42' cy='28' rx='14' ry='16' fill='%23D45A00'/%3E%3Cellipse cx='32' cy='28' rx='14' ry='17' fill='%23FF7A00'/%3E%3Cpath d='M22 25l5-7 5 7zM34 25l5-7 5 7zM20 32q12 10 24 0l-4 5-4-3-4 4-4-4-4 3z' fill='%23FFD23F'/%3E%3C/svg%3E");
+}
+.theme-easter {
+    --fest-primary: #22C55E;
+    --fest-primary-light: #3EDC74;
+    --fest-primary-dark: #15803D;
+    --fest-primary-deep: #14532D;
+    --fest-accent: #EC4899;
+    --fest-accent-deep: #9D174D;
+    --fest-highlight: #FFE14D;
+    --fest-highlight-text: #9D174D;
+    --fest-shadow: rgba(10, 60, 120, .35);
+    --fest-bg-color: #1E88E5;
+    --fest-bg: radial-gradient(ellipse 90% 55% at 50% 0%, #7FD6FF 0%, transparent 70%), linear-gradient(180deg, #4FC3F7 0%, #29A8E8 50%, #1E88E5 100%);
+    --fest-band: repeating-linear-gradient(-45deg, #FFE14D 0 9px, #fff 9px 18px, #FF8CC6 18px 27px, #fff 27px 36px);
+    --fest-header: linear-gradient(180deg, #FF5FAE 0%, #E0307F 100%);
+    --fest-badge-text: #BE185D;
+    --fest-wire: #fff;
+    --fest-bulb-1: #FF4FA3; --fest-bulb-2: #FFE14D; --fest-bulb-3: #3EDC74; --fest-bulb-4: #A78BFA;
+    --fest-particle: #FFD6EC;
+    --fest-flake: rgba(255, 255, 255, .55);
+    --fest-progress: repeating-linear-gradient(-45deg, #FF4FA3 0 8px, #FFE14D 8px 16px);
+    --fest-track: #FDF2F8;
+    --fest-cap: #FF8CC6;
+    --fest-hero-bg: linear-gradient(180deg, #A7E1FF 0%, #D4F1FF 60%, #F0FAFF 100%);
+    --fest-hero-title: #EC4899;
+    --fest-hero-title-shadow: 0 3px 0 #fff, 0 6px 0 rgba(190, 24, 93, .18);
+    --fest-hero-sub: #15803D;
+    --fest-hero-hill-1: #86E39A; --fest-hero-hill-2: #4CC95E;
+    --fest-ground-hill-1: #86E39A; --fest-ground-hill-2: #4CC95E;
+    --fest-head-1: linear-gradient(180deg, #FF5FAE, #DB2777);
+    --fest-head-2: linear-gradient(180deg, #3EDC74, #15803D);
+    --fest-head-3: linear-gradient(180deg, #38BDF8, #0369A1);
+    --fest-head-4: linear-gradient(180deg, #FFEB7A, #FACC15);
+    --fest-head-4-text: #9D174D;
+    --fest-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48'%3E%3Cpath d='M32 3c10 0 18 18 18 28 0 10-8 16-18 16S14 41 14 31C14 21 22 3 32 3z' fill='%23FF4FA3'/%3E%3Cpath d='M15 27l6-4 6 4 6-4 6 4 6-4 4 3' stroke='%23FFE14D' stroke-width='4' fill='none'/%3E%3Ccircle cx='25' cy='37' r='2.6' fill='%23fff'/%3E%3Ccircle cx='32' cy='40' r='2.6' fill='%23fff'/%3E%3Ccircle cx='39' cy='37' r='2.6' fill='%23fff'/%3E%3Ccircle cx='32' cy='14' r='2.6' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+/* --- Fond de page et polices --- */
+.fest-skin {
+    --fest-display: 'Lilita One', 'Trebuchet MS', system-ui, sans-serif;
+    --fest-hero-font: var(--fest-display);
+    color: #fff;
+    background-color: var(--fest-bg-color);
+    background-image: var(--fest-bg);
+}
+.theme-halloween.fest-skin { --fest-hero-font: 'Creepster', var(--fest-display); }
+.fest-skin .seasonal-decor { inset: 0; }
+
+/* --- Particules qui tombent (neige, braises, pétales) et motifs flottants --- */
+.fest-particles {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: -400px;
+    height: calc(100vh + 400px);
+    will-change: transform;
+}
+.fest-particles--far {
+    background-image:
+        radial-gradient(circle at 20px 30px, var(--fest-particle) 1.8px, transparent 2.6px),
+        radial-gradient(circle at 110px 80px, var(--fest-particle) 1.4px, transparent 2.2px),
+        radial-gradient(circle at 160px 150px, var(--fest-particle) 2px, transparent 2.8px),
+        radial-gradient(circle at 60px 170px, var(--fest-particle) 1.4px, transparent 2.2px);
+    background-size: 200px 200px;
+    opacity: .6;
+    animation: festFall 16s linear infinite;
+}
+.fest-particles--near {
+    background-image:
+        radial-gradient(circle at 50px 60px, var(--fest-particle) 3px, transparent 4px),
+        radial-gradient(circle at 270px 140px, var(--fest-particle) 3.6px, transparent 4.6px),
+        radial-gradient(circle at 160px 300px, var(--fest-particle) 2.8px, transparent 3.8px),
+        radial-gradient(circle at 350px 360px, var(--fest-particle) 3.2px, transparent 4.2px);
+    background-size: 400px 400px;
+    opacity: .85;
+    animation: festFall 10s linear infinite;
+}
+/* Halloween : les braises montent au lieu de tomber */
+.theme-halloween .fest-particles { animation-direction: reverse; }
+.theme-halloween .fest-particles--near { opacity: .55; }
+.fest-flake {
+    position: absolute;
+    height: auto;
+    color: var(--fest-flake);
+    animation: festSpin 22s linear infinite;
+}
+.theme-halloween .fest-flake { animation: festFlutter 3.2s ease-in-out infinite; }
+.theme-easter .fest-flake { animation: festSpin 30s linear infinite; }
+
+/* --- Paysage fixé en bas de l'écran --- */
+.fest-ground {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(130px, 18vw, 210px);
+}
+.fest-ground-hills { position: absolute; inset: auto 0 0 0; width: 100%; height: 70%; }
+.fest-ground-hills .h1 { fill: var(--fest-ground-hill-1); }
+.fest-ground-hills .h2 { fill: var(--fest-ground-hill-2); }
+.fest-ground > svg:not(.fest-ground-hills) { position: absolute; height: auto; }
+.fest-ground-a { left: 2%; bottom: 18%; width: clamp(56px, 7vw, 100px); }
+.fest-ground-b { left: 11%; bottom: 10%; width: clamp(40px, 5vw, 72px); }
+.fest-ground-c { left: 22%; bottom: 6%; width: clamp(54px, 6.5vw, 96px); }
+.fest-ground-d { right: 14%; bottom: 14%; width: clamp(48px, 6vw, 86px); }
+.fest-ground-e { right: 22%; bottom: 8%; width: clamp(60px, 7vw, 110px); }
+.fest-ground-f { right: 3%; bottom: 20%; width: clamp(60px, 7.5vw, 110px); }
+
+/* --- En-tête, bande décorative et guirlande --- */
+.fest-skin .fest-header {
+    color: #fff;
+    background: var(--fest-header);
+    box-shadow: 0 10px 30px var(--fest-shadow);
+}
+.fest-skin .fest-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+    background: var(--fest-band);
+    box-shadow: 0 6px 14px var(--fest-shadow);
+}
+.fest-garland {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    height: 34px;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+}
+.fest-garland span {
+    --bulb: var(--fest-bulb-1);
+    position: relative;
+    flex: 0 0 52px;
+    height: 100%;
+}
+.fest-garland span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -8px;
+    height: 16px;
+    border-bottom: 2.5px solid var(--fest-wire);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.fest-garland span::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 6px);
+    top: 8px;
+    width: 12px;
+    height: 18px;
+    border-top: 4px solid var(--fest-wire);
+    border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
+    background: var(--bulb);
+    box-shadow: 0 0 10px 2px var(--bulb);
+    animation: festTwinkle 1.8s ease-in-out infinite;
+}
+.fest-garland span:nth-child(4n+2) { --bulb: var(--fest-bulb-2); }
+.fest-garland span:nth-child(4n+3) { --bulb: var(--fest-bulb-3); }
+.fest-garland span:nth-child(4n) { --bulb: var(--fest-bulb-4); }
+.fest-garland span:nth-child(3n)::after { animation-delay: -.6s; }
+.fest-garland span:nth-child(3n+1)::after { animation-delay: -1.2s; }
+/* Halloween : lanternes rondes */
+.theme-halloween .fest-garland span::after {
+    left: calc(50% - 8px);
+    width: 16px;
+    height: 15px;
+    border-top-width: 3px;
+    border-radius: 50%;
+}
+/* Pâques : guirlande de fanions */
+.theme-easter .fest-garland span::after {
+    left: calc(50% - 11px);
+    top: 4px;
+    width: 22px;
+    height: 24px;
+    border: 0;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    box-shadow: none;
+    transform-origin: 50% 0;
+    animation: festSway 2.6s ease-in-out infinite;
+}
+.fest-skin .fest-logo {
+    font-family: var(--fest-display);
+    font-weight: 400;
+    letter-spacing: .02em;
+    color: #fff;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, .2);
+}
+.fest-skin .fest-logo-badge {
+    background: #fff;
+    --tw-ring-color: var(--fest-highlight);
+}
+.fest-skin .fest-logo-badge svg { color: var(--fest-accent); }
+.fest-skin .fest-badge {
+    color: var(--fest-badge-text);
+    background: #fff;
+    border: 3px solid var(--fest-highlight);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+.fest-skin .fest-accent { color: var(--fest-accent); }
+.fest-skin .fest-highlight-text { color: var(--fest-highlight); }
+.fest-skin .fest-on-bg { color: rgba(255, 255, 255, .95); }
+.fest-skin .fest-ink { color: #1B1B1B; }
+.fest-skin .fest-display {
+    font-family: var(--fest-display);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: .01em;
+    color: #fff;
+    text-shadow: 0 4px 0 var(--fest-accent-deep);
+}
+
+/* --- Bannière illustrée --- */
+.fest-hero {
+    position: relative;
+    z-index: 1;
+    height: 250px;
+    margin: 1rem 1rem 0;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    border: 4px solid #fff;
+    background: var(--fest-hero-bg);
+    box-shadow: 0 0 0 4px var(--fest-primary), 0 20px 40px var(--fest-shadow);
+}
+@media (min-width: 640px) { .fest-hero { height: 270px; } }
+@media (min-width: 768px) { .fest-hero { margin: 1.25rem 0 0; } }
+.fest-hero-glow {
+    position: absolute;
+    right: 12%;
+    top: -60px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 70%);
+}
+/* Halloween : grosse lune */
+.theme-halloween .fest-hero-glow {
+    right: 8%;
+    top: 22px;
+    width: 120px;
+    height: 120px;
+    background:
+        radial-gradient(circle at 34% 38%, #F2D27A 0 9px, transparent 10px),
+        radial-gradient(circle at 62% 62%, #F2D27A 0 13px, transparent 14px),
+        radial-gradient(circle at 66% 30%, #F2D27A 0 6px, transparent 7px),
+        #FFF1B5;
+    box-shadow: 0 0 40px 10px rgba(255, 220, 120, .55), 0 0 120px 30px rgba(255, 140, 30, .3);
+}
+/* Pâques : soleil à rayons */
+.theme-easter .fest-hero-glow {
+    right: 9%;
+    top: 18px;
+    width: 92px;
+    height: 92px;
+    background: radial-gradient(circle, #FFE14D 0 44%, #FFC400 45% 50%, transparent 51%);
+    box-shadow: 0 0 40px 12px rgba(255, 225, 77, .6);
+}
+.theme-easter .fest-hero-glow::before {
+    content: "";
+    position: absolute;
+    inset: -26px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255, 214, 0, .55) 0 10deg, transparent 10deg 30deg);
+    -webkit-mask: radial-gradient(circle, transparent 46%, #000 47%, #000 70%, transparent 71%);
+    mask: radial-gradient(circle, transparent 46%, #000 47%, #000 70%, transparent 71%);
+    animation: festSpin 30s linear infinite;
+}
+.fest-hero-text {
+    position: absolute;
+    z-index: 3;
+    left: 1.25rem;
+    top: 4.4rem;
+    max-width: min(62%, 30rem);
+}
+.fest-hero-kicker {
+    display: inline-block;
+    margin-bottom: .35rem;
+    padding: .2rem .7rem;
+    border-radius: 9999px;
+    background: var(--fest-primary);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.fest-hero-title {
+    font-family: var(--fest-hero-font);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 5vw, 2.9rem);
+    line-height: 1.02;
+    letter-spacing: .01em;
+    color: var(--fest-hero-title);
+    text-shadow: var(--fest-hero-title-shadow);
+    overflow-wrap: anywhere;
+}
+.fest-hero-sub {
+    margin-top: .4rem;
+    font-size: .85rem;
+    font-weight: 800;
+    color: var(--fest-hero-sub);
+}
+.fest-hero-hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 100%;
+    height: 34%;
+}
+.fest-hero-hills .h1 { fill: var(--fest-hero-hill-1); }
+.fest-hero-hills .h2 { fill: var(--fest-hero-hill-2); }
+.fest-hero > svg:not(.fest-hero-hills) { position: absolute; z-index: 2; height: auto; }
+.fest-hero-a { right: 3%; bottom: 8px; width: clamp(78px, 11vw, 120px); }
+.fest-hero-b { right: calc(5% + clamp(78px, 11vw, 120px)); bottom: 10px; width: clamp(64px, 8vw, 100px); }
+.fest-hero-c { right: calc(8% + clamp(78px, 11vw, 120px) + clamp(64px, 8vw, 100px)); bottom: 14px; width: clamp(58px, 7.5vw, 96px); }
+.fest-hero-d { right: calc(10% + clamp(78px, 11vw, 120px) + clamp(64px, 8vw, 100px) + clamp(58px, 7.5vw, 96px)); width: clamp(40px, 5vw, 64px); bottom: 18px; }
+.fest-hero-bat { width: 34px; color: #14052A; animation: festFlutter 1.4s ease-in-out infinite; }
+.fest-floaty { animation: festBob 2.6s ease-in-out infinite; }
+.fest-hero-bat--1 { right: 22%; top: 30px; }
+.fest-hero-bat--2 { right: 4%; top: 120px; width: 26px; animation-delay: -.6s; }
+@media (max-width: 639px) {
+    .fest-hero-c, .fest-hero-d { display: none; }
+    .fest-hero-b { bottom: 6px; }
+    .fest-hero-bat--1 { right: 36%; }
+}
+/* Personnage qui traverse la bannière (traîneau, sorcière, lapin) */
+.fest-traveler {
+    position: absolute;
+    z-index: 2;
+    top: 4px;
+    left: 0;
+    width: clamp(190px, 26vw, 290px);
+    animation: festFly 14s linear infinite;
+}
+.fest-traveler-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: festBob 1.6s ease-in-out infinite;
+}
+.theme-halloween .fest-traveler { width: clamp(150px, 20vw, 220px); top: 10px; }
+.theme-easter .fest-traveler {
+    top: auto;
+    bottom: 14px;
+    z-index: 2;
+    width: clamp(64px, 8vw, 90px);
+    animation-name: festHop;
+}
+.theme-easter .fest-traveler-art { animation: festBounce .7s ease-in-out infinite; }
+
+/* --- Navigation --- */
+.fest-skin .app-desktop-nav { padding-top: 3.25rem; }
+@media (max-width: 767px) {
+    .fest-skin .app-main { padding-top: 2.6rem; }
+}
+.fest-skin .fest-nav {
+    color: var(--fest-accent);
+    background: #fff;
+    border: 3px solid #fff;
+    box-shadow: 0 6px 16px var(--fest-shadow);
+}
+.fest-skin .fest-nav:hover { border-color: var(--fest-highlight); }
+.fest-skin .fest-nav--active,
+.fest-skin .fest-nav--active:hover {
+    color: #fff;
+    background: var(--fest-primary);
+    border-color: #fff;
+    box-shadow: 0 0 0 3px var(--fest-primary), 0 8px 20px var(--fest-shadow);
+}
+.fest-skin .fest-nav--event { color: var(--fest-highlight-text); background: var(--fest-highlight); border-color: var(--fest-highlight); }
+.fest-skin .fest-nav--event.fest-nav--active { color: #fff; background: var(--fest-primary); border-color: #fff; }
+.fest-skin .fest-mobile-nav { background: #fff; }
+.fest-skin .fest-mobile-nav::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -10px;
+    height: 10px;
+    background: var(--fest-band);
+}
+.fest-skin .fest-mobile-idle { color: #9CA3AF; }
+.fest-skin .fest-mobile-active { color: var(--fest-accent); }
+
+/* --- Panneaux blancs à liseré décoratif --- */
+.fest-skin .map-intro-panel,
+.fest-skin .fest-panel {
+    position: relative;
+    overflow: visible;
+    padding-top: 1.75rem;
+    color: #1B1B1B;
+    background: #fff;
+    border: 0;
+    box-shadow: 0 16px 36px var(--fest-shadow);
+}
+.fest-skin .map-intro-panel::after,
+.fest-skin .fest-panel::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 10px;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background: var(--fest-band);
+}
+.fest-skin .map-intro-panel h1,
+.fest-skin .fest-panel h2 {
+    font-family: var(--fest-display);
+    font-weight: 400;
+    letter-spacing: .01em;
+    color: var(--fest-accent);
+}
+.fest-skin .map-intro-panel::before {
+    content: "";
+    position: absolute;
+    right: -10px;
+    top: -18px;
+    z-index: 2;
+    width: 64px;
+    height: 48px;
+    background: var(--fest-corner) no-repeat center / contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .3));
+}
+.fest-skin .map-intro-panel > .shrink-0 {
+    background: var(--fest-primary);
+    border-color: var(--fest-primary);
+}
+.fest-skin .map-intro-panel > .shrink-0 span { color: #fff; }
+.fest-skin .map-watermark { display: none; }
+.fest-skin .fest-pill { color: #fff; background: var(--fest-primary); }
+.fest-skin .fest-gift { background: #F4F6F8; border-color: #E5E7EB; }
+.fest-skin .fest-gift--ready {
+    background: var(--fest-accent);
+    border-color: var(--fest-highlight);
+    box-shadow: 0 0 0 3px var(--fest-highlight);
+    animation: festGiftBob 1.4s ease-in-out infinite;
+}
+.fest-skin .fest-gift--ready span { color: #fff; }
+.fest-skin .fest-track { background: var(--fest-track); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15); }
+.fest-skin .fest-progress {
+    background: var(--fest-progress);
+    background-size: 22.63px 22.63px;
+    animation: festStripes 1s linear infinite;
+}
+
+/* --- Vignettes d'ateliers : cadre blanc, contour coloré, coulures sur le dessus --- */
+.fest-skin .map-workshop-card {
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 3px var(--fest-primary), 0 14px 26px var(--fest-shadow);
+}
+.fest-skin .map-workshop-card:hover {
+    transform: translateY(-3px) rotate(-.6deg);
+    box-shadow: 0 0 0 3px var(--fest-highlight), 0 18px 30px var(--fest-shadow);
+}
+.fest-skin .map-workshop-card.ring-4 {
+    box-shadow: 0 0 0 3px var(--fest-highlight), 0 0 0 7px #fff, 0 14px 26px var(--fest-shadow);
+}
+.fest-skin .map-workshop-card::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 22px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 50% 0, var(--fest-cap) 9px, transparent 9.6px) 0 3px / 24px 18px repeat-x,
+        linear-gradient(var(--fest-cap), var(--fest-cap)) 0 0 / 100% 7px no-repeat;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25));
+}
+.fest-skin .map-workshop-card > .bg-teal-400 {
+    z-index: 2;
+    top: 1.2rem;
+    background: var(--fest-primary);
+    box-shadow: 0 0 0 2px #fff;
+}
+
+/* --- Page d'énigmes saisonnières --- */
+.fest-skin .fest-medallion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--fest-accent);
+    background: #fff;
+    box-shadow: 0 0 0 5px var(--fest-primary), 0 0 0 9px #fff, 0 14px 30px var(--fest-shadow);
+}
+.fest-skin .fest-medallion--big { animation: festPulse 1.8s ease-in-out infinite; }
+.fest-skin .fest-level {
+    --lvl: var(--fest-primary);
+    color: #1B1B1B;
+    font-family: var(--fest-display);
+    font-weight: 400;
+    font-size: 1.3rem;
+    background: #fff;
+    border-radius: 1.25rem;
+    border-bottom: 7px solid var(--lvl);
+    box-shadow: 0 12px 26px var(--fest-shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.fest-skin .fest-level:not(:disabled):hover {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 0 0 4px var(--lvl), 0 16px 30px var(--fest-shadow);
+}
+.fest-skin .fest-level--moyen { --lvl: var(--fest-highlight); }
+.fest-skin .fest-level--difficile { --lvl: var(--fest-accent); }
+.fest-skin .fest-ghost-btn {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    border: 2px solid rgba(255, 255, 255, .7);
+    border-radius: .75rem;
+    transition: background .2s ease;
+}
+.fest-skin .fest-ghost-btn:hover { background: rgba(255, 255, 255, .22); }
+.fest-skin .fest-banner {
+    position: relative;
+    overflow: hidden;
+    padding-top: 2.1rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, var(--fest-primary-light), var(--fest-primary-dark));
+    border: 4px solid #fff;
+    box-shadow: 0 16px 36px var(--fest-shadow);
+}
+.fest-skin .fest-banner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 12px;
+    background: var(--fest-band);
+}
+.fest-skin .fest-banner .fest-display { text-shadow: 0 4px 0 var(--fest-primary-deep); }
+.fest-skin .fest-card {
+    background: #fff;
+    border: 3px solid #fff;
+    border-radius: 1.1rem;
+    box-shadow: 0 10px 24px var(--fest-shadow);
+}
+.fest-skin .fest-card--correct { box-shadow: 0 0 0 4px #16A34A, 0 10px 24px var(--fest-shadow); }
+.fest-skin .fest-card--error { box-shadow: 0 0 0 4px #DC2626, 0 10px 24px var(--fest-shadow); }
+.fest-skin .fest-input {
+    color: #1B1B1B;
+    background: #F5F8FA;
+    border: 2px solid #E2E8F0;
+    border-radius: .75rem;
+}
+.fest-skin .fest-input:focus { border-color: var(--fest-primary); box-shadow: 0 0 0 3px var(--fest-track); }
+.fest-skin .fest-primary-btn {
+    color: #fff;
+    background: linear-gradient(180deg, var(--fest-primary-light), var(--fest-primary-dark));
+    border: 3px solid #fff;
+    box-shadow: 0 6px 0 var(--fest-primary-deep), 0 14px 28px var(--fest-shadow);
+}
+.fest-skin .fest-primary-btn:not(:disabled):hover { filter: brightness(1.08); }
+.fest-skin .fest-ticket {
+    color: #1B1B1B;
+    background: #fff;
+    border: 3px dashed var(--fest-accent);
+    border-radius: 1.5rem;
+    box-shadow: 0 0 0 6px #fff, 0 18px 40px var(--fest-shadow);
+}
+.fest-skin .fest-ticket-code {
+    color: #fff;
+    background: var(--fest-primary);
+    border-radius: .75rem;
+}
+
+/* --- Classement --- */
+.fest-skin .fest-head {
+    position: relative;
+    padding-bottom: 2rem;
+}
+.fest-skin .fest-head h2 { font-family: var(--fest-display); font-weight: 400; letter-spacing: .01em; }
+.fest-skin .fest-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10px;
+    background: var(--fest-band);
+}
+.fest-skin .fest-head--1 { background: var(--fest-head-1); }
+.fest-skin .fest-head--2 { background: var(--fest-head-2); }
+.fest-skin .fest-head--3 { background: var(--fest-head-3); }
+.fest-skin .fest-head--4 { background: var(--fest-head-4); }
+.fest-skin .fest-head--4 h2,
+.fest-skin .fest-head--4 p { color: var(--fest-head-4-text); }
+
+@keyframes festFall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 400px, 0); } }
+@keyframes festTwinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes festSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes festSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes festFlutter { 0%, 100% { transform: translateY(0) scaleX(1); } 50% { transform: translateY(-8px) scaleX(.82); } }
+@keyframes festStripes { from { background-position: 0 0; } to { background-position: 22.63px 0; } }
+@keyframes festGiftBob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -5px); } }
+@keyframes festFly {
+    0% { left: -320px; transform: translateY(18px) rotate(-4deg); }
+    50% { transform: translateY(0) rotate(-2deg); }
+    100% { left: 100%; transform: translateY(-10px) rotate(-5deg); }
+}
+@keyframes festHop { 0% { left: -100px; } 100% { left: 100%; } }
+@keyframes festBounce { 0%, 100% { transform: translateY(0) scaleY(.94); } 50% { transform: translateY(-26px) scaleY(1.03); } }
+@keyframes festBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes festPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+    .fest-particles, .fest-flake, .fest-garland span::after, .fest-traveler, .fest-traveler-art, .fest-hero-bat,
+    .fest-hero-glow::before, .fest-skin .fest-progress, .fest-skin .fest-gift--ready, .fest-skin .fest-medallion--big { animation: none !important; }
+    .fest-traveler { left: auto; right: 4%; }
+}
