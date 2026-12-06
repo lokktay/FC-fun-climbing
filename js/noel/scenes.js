@@ -24,6 +24,20 @@ function noelPuffSvg() {
     return `<svg viewBox="0 0 40 26" aria-hidden="true"><g fill="#fff"><circle cx="12" cy="15" r="9"/><circle cx="22" cy="10" r="10"/><circle cx="30" cy="16" r="8"/></g></svg>`;
 }
 
+// La « montagne » : un volume d'escalade en bois, plein de trous, avec deux prises restantes.
+function noelVolumeSvg() {
+    const holes = [[50, 30], [42, 48], [30, 70], [46, 74], [66, 34], [74, 56], [90, 74], [64, 78]];
+    return `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M4 88L58 8L52 88Z" fill="#F2D6A6"/><path d="M52 88L58 8L116 88Z" fill="#D9AE6C"/><path d="M58 8L52 88" stroke="#B98A4A" stroke-width="1.5"/>${holes.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#6B4423"/>`).join('')}<path d="M30 56q6-8 12-2q2 8-6 9q-8 0-6-7z" fill="#2563EB"/><path d="M78 66q8-6 13 1q1 7-7 8q-8-1-6-9z" fill="#F59E0B"/></svg>`;
+}
+
+function noelScrewSvg() {
+    return `<svg viewBox="0 0 12 24" aria-hidden="true"><rect x="1" y="0" width="10" height="5" rx="2" fill="#9CA3AF"/><path d="M4 5h4v15l-2 4-2-4z" fill="#6B7280"/><path d="M3.5 8h5M3.5 11h5M3.5 14h5M3.5 17h5" stroke="#D1D5DB" stroke-width="1"/></svg>`;
+}
+
+function noelScrewdriverSvg() {
+    return `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 24L35 5" stroke="#9CA3AF" stroke-width="3.5" stroke-linecap="round"/><path d="M33 7l3-3" stroke="#4B5563" stroke-width="3" stroke-linecap="round"/><path d="M6 34L17 23" stroke="#FFC93C" stroke-width="10" stroke-linecap="round"/><path d="M6 34L17 23" stroke="#E3262E" stroke-width="10" stroke-dasharray="3 3"/></svg>`;
+}
+
 function noelSackSvg() {
     return `<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M8 46Q0 30 12 18Q20 10 34 12L52 6L48 18Q60 30 52 44Q30 54 8 46Z" fill="#B57F4B"/><path d="M34 12L52 6L48 18Z" fill="#8B5A2B"/><path d="M44 16q8 6 14 4" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`;
 }
@@ -66,6 +80,22 @@ const NOEL_SCENES = {
             land: 0, rot: 0, delay: index * 0.35, size: 40, duration: 2.1
         })).join('')
     }),
+    // Grelot tourne son tournevis : les prises sautent de la montagne et roulent partout.
+    montagne: () => ({
+        lutin: 'grelot',
+        mood: 'juggle',
+        floor: `<span class="noel-prop-static" style="left:2%;bottom:4px;width:118px">${noelVolumeSvg()}</span>`,
+        props: `<span class="noel-prop-tool" style="left:calc(50% + 33px);bottom:96px;width:44px">${noelScrewdriverSvg()}</span>`
+            + [0, 1, 2, 3, 4].map(index => noelProp(noelHoldSvg(NOEL_PROP_COLORS[index]), {
+                x0: [12, 20, 16, 24, 10][index], y0: [60, 40, 72, 52, 34][index], dx: [210, 160, 240, 120, -30][index],
+                peak: -[70, 90, 60, 100, 40][index], land: [55, 35, 67, 47, 29][index], rot: [300, -260, 340, 200, -180][index],
+                delay: index * 0.45, size: 26, duration: 2.2
+            })).join('')
+            + [0, 1, 2].map(index => noelProp(noelScrewSvg(), {
+                x0: [18, 22, 14][index], y0: [56, 46, 66][index], dx: [90, 140, 60][index], peak: -[80, 60, 100][index],
+                land: [50, 40, 60][index], rot: 540, delay: 0.2 + index * 0.7, size: 10, duration: 1.8
+            })).join('')
+    }),
     boules: () => ({
         lutin: 'paillette',
         mood: 'throw',
@@ -74,10 +104,11 @@ const NOEL_SCENES = {
             land: 40, rot: 180, delay: index * 0.45, size: 26, duration: 1.8
         })).join('')
     }),
+    // Le parcours du combattant : une haie, un cerceau et un tunnel.
     parcours: () => ({
         lutin: 'tous',
         mood: 'hop',
-        floor: `<svg class="noel-scene-floor" viewBox="0 0 300 40" aria-hidden="true"><ellipse cx="50" cy="28" rx="34" ry="8" fill="none" stroke="#E3262E" stroke-width="5"/><ellipse cx="150" cy="28" rx="34" ry="8" fill="none" stroke="#FFC93C" stroke-width="5"/><ellipse cx="250" cy="28" rx="34" ry="8" fill="none" stroke="#12A150" stroke-width="5"/></svg>`,
+        floor: `<svg class="noel-scene-floor" viewBox="0 0 300 40" aria-hidden="true"><rect x="22" y="12" width="5" height="26" fill="#9CA3AF"/><rect x="73" y="12" width="5" height="26" fill="#9CA3AF"/><rect x="18" y="8" width="64" height="7" rx="2" fill="#fff" stroke="#E3262E" stroke-width="1.5"/><path d="M26 8h8v7h-8zM42 8h8v7h-8zM58 8h8v7h-8zM74 8h6v7h-6z" fill="#E3262E"/><ellipse cx="150" cy="30" rx="32" ry="7" fill="none" stroke="#FFC93C" stroke-width="5"/><path d="M220 39A36 32 0 0 1 292 39Z" fill="#2563EB"/><path d="M234 39A22 20 0 0 1 278 39Z" fill="#1E3A8A"/><path d="M228 22A30 26 0 0 1 284 22" stroke="#93C5FD" stroke-width="2" fill="none"/></svg>`,
         props: ''
     }),
     etoiles: () => ({

@@ -3,7 +3,8 @@
 // Les textes sont dans js/noel/story.js, les dessins dans js/noel/art.js.
 // La progression reste sur le téléphone (localStorage) : pas de compte, pas de réseau.
 
-const NOEL_STORAGE_KEY = 'climbup_noel_lutins_v1';
+// v2 : 8 étapes dans un ordre unique (la v1 avait 7 étapes et des départs décalés).
+const NOEL_STORAGE_KEY = 'climbup_noel_lutins_v2';
 const NOEL_SCREENS = ['intro', 'prenom', 'voyage', 'mission', 'grelot', 'bravo', 'fin'];
 
 let noelState = null;
@@ -22,25 +23,14 @@ function noelChapter(id) {
     return NOEL_CHAPITRES.find(chapter => chapter.id === id);
 }
 
+// Tout le monde fait les étapes dans l'ordre de NOEL_CHAPITRES : « step » en est l'index.
 function noelCurrentChapter() {
-    return noelChapter(noelState.order[noelState.step]);
+    return NOEL_CHAPITRES[noelState.step];
 }
 
-// --- Ordre des étapes et sauvegarde ---
-function noelBuildOrder(startNumber) {
-    const ids = NOEL_CHAPITRES.map(chapter => chapter.id);
-    const start = Math.min(Math.max(startNumber, 1), ids.length) - 1;
-    return [...ids.slice(start), ...ids.slice(0, start)];
-}
-
-function noelPickStart() {
-    const forced = Number(new URLSearchParams(location.search).get('depart'));
-    if (Number.isInteger(forced) && forced >= 1 && forced <= NOEL_CHAPITRES.length) return forced;
-    return NOEL_DEPARTS[Math.floor(Math.random() * NOEL_DEPARTS.length)];
-}
-
+// --- Sauvegarde ---
 function noelNewState() {
-    return { screen: 'intro', prenom: '', order: noelBuildOrder(noelPickStart()), step: 0, found: [], choices: [], wrong: [] };
+    return { screen: 'intro', prenom: '', step: 0, found: [], choices: [], wrong: [] };
 }
 
 function noelLoadState() {
@@ -48,11 +38,9 @@ function noelLoadState() {
         const saved = JSON.parse(localStorage.getItem(NOEL_STORAGE_KEY) || 'null');
         const valid = saved
             && NOEL_SCREENS.includes(saved.screen)
-            && Array.isArray(saved.order)
-            && saved.order.length === NOEL_CHAPITRES.length
-            && saved.order.every(id => noelChapter(id))
-            && Number.isInteger(saved.step) && saved.step >= 0 && saved.step < saved.order.length
-            && Array.isArray(saved.found);
+            && Number.isInteger(saved.step) && saved.step >= 0 && saved.step < NOEL_CHAPITRES.length
+            && Array.isArray(saved.found)
+            && saved.found.every(id => noelChapter(id));
         if (valid) return { choices: [], wrong: [], prenom: '', ...saved };
     } catch (error) {
         console.warn('Progression du jeu de Noël illisible :', error);
@@ -124,6 +112,10 @@ function noelSfx(kind) {
         }
         if (kind === 'giggle') {
             [880, 1046, 932, 1175, 988].forEach((frequency, index) => noelTone(ctx, { frequency, to: frequency * 1.15, type: 'square', start: now + index * 0.09, length: 0.08, volume: 0.05 }));
+            return;
+        }
+        if (kind === 'pull') {
+            noelTone(ctx, { frequency: 260, to: 620, type: 'triangle', start: now, length: 0.16, volume: 0.2 });
             return;
         }
         if (kind === 'whoosh') {
@@ -203,7 +195,7 @@ window.noelActions = {
         noelRender();
     },
     next() {
-        if (noelState.step + 1 >= noelState.order.length) {
+        if (noelState.step + 1 >= NOEL_CHAPITRES.length) {
             noelSfx('success');
             noelGo('fin', 700);
             return;
@@ -231,19 +223,10 @@ function noelVoiceButton() {
 function noelProgress() {
     return `
         <div class="noel-progress" aria-label="${noelState.found.length} grelots retrouvés sur ${NOEL_CHAPITRES.length}">
-            ${noelState.order.map(id => {
-                const found = noelState.found.includes(id);
-                return `<span class="${found ? 'is-found' : ''}">${found ? NOEL_SYMBOLES[noelChapter(id).symbole].emoji : '🔔'}</span>`;
+            ${NOEL_CHAPITRES.map(chapter => {
+                const found = noelState.found.includes(chapter.id);
+                return `<span class="${found ? 'is-found' : ''}">${found ? NOEL_SYMBOLES[chapter.symbole].emoji : '🔔'}</span>`;
             }).join('')}
-        </div>`;
-}
-
-function noelZone(chapter, label) {
-    return `
-        <div class="noel-zone">
-            <p class="noel-zone-label">${label}</p>
-            <p class="noel-zone-name">📍 ${noelEscape(chapter.zone)}</p>
-            ${chapter.photo ? `<img class="noel-zone-photo" src="${noelEscape(chapter.photo)}" alt="${noelEscape(chapter.zone)}" />` : ''}
         </div>`;
 }
 
@@ -288,7 +271,7 @@ function noelScreenVoyage() {
     return `
         ${noelProgress()}
         <section class="noel-card noel-voyage text-center">
-            <p class="noel-kicker">En route vers la bêtise ${noelState.step + 1} sur ${noelState.order.length}</p>
+            <p class="noel-kicker">En route vers la bêtise ${noelState.step + 1} sur ${NOEL_CHAPITRES.length}</p>
             <div id="noel-stage" class="noel-stage"></div>
             <p id="noel-voyage-text" class="noel-story mt-4"></p>
             <div id="noel-voyage-actions"></div>
@@ -302,12 +285,11 @@ function noelScreenMission() {
     return `
         ${noelProgress()}
         <section class="noel-card">
-            <p class="noel-kicker">Étape ${noelState.step + 1} sur ${noelState.order.length} · ${noelEscape(lutin.nom)}</p>
+            <p class="noel-kicker">Étape ${noelState.step + 1} sur ${NOEL_CHAPITRES.length} · ${noelEscape(lutin.nom)}</p>
             <h1 class="noel-title">${noelEscape(chapter.titre)}</h1>
             ${noelSceneHtml(chapter)}
             <p class="noel-story">${noelEscape(chapter.histoire)}</p>
             ${noelVoiceButton()}
-            ${noelZone(chapter, 'Où aller ?')}
             ${noelParents(chapter.mission, 'La mission')}
             <button type="button" class="noel-btn mt-5" onclick="noelActions.repaired()">✅ Bêtise réparée !</button>
         </section>`;
@@ -321,7 +303,7 @@ function noelScreenGrelot() {
     return `
         ${noelProgress()}
         <section class="noel-card text-center">
-            <p class="noel-kicker">Étape ${noelState.step + 1} sur ${noelState.order.length} · le grelot magique</p>
+            <p class="noel-kicker">Étape ${noelState.step + 1} sur ${NOEL_CHAPITRES.length} · le grelot magique</p>
             <div class="noel-art-wrap noel-art-wrap--small">${noelLutinArt(chapter.lutin, 'noel-lutin')}</div>
             <p class="noel-story">${noelEscape(lutin.grelotTexte)}</p>
             ${noelVoiceButton()}
@@ -341,8 +323,7 @@ function noelScreenGrelot() {
 function noelScreenBravo() {
     const chapter = noelCurrentChapter();
     const symbol = NOEL_SYMBOLES[chapter.symbole];
-    const nextId = noelState.order[noelState.step + 1];
-    const next = nextId ? noelChapter(nextId) : null;
+    const hasNext = noelState.step + 1 < NOEL_CHAPITRES.length;
     const count = noelState.found.length;
     return `
         ${noelProgress()}
@@ -351,11 +332,10 @@ function noelScreenBravo() {
             <div class="noel-found-bell">🔔<span>${symbol.emoji}</span></div>
             <h1 class="noel-title">Bravo ${noelEscape(noelState.prenom)} !</h1>
             <p class="noel-story">${noelEscape(chapter.bravo)}</p>
-            <p class="noel-count">Tu as retrouvé <strong>${count} grelot${count > 1 ? 's' : ''}</strong> sur ${noelState.order.length}.</p>
+            <p class="noel-count">Tu as retrouvé <strong>${count} grelot${count > 1 ? 's' : ''}</strong> sur ${NOEL_CHAPITRES.length}.</p>
             ${noelVoiceButton()}
-            ${next ? `
-                <p class="noel-story mt-4">Oh ! J’entends un bruit près de…</p>
-                ${noelZone(next, 'Prochaine bêtise')}
+            ${hasNext ? `
+                <p class="noel-story mt-4">${noelEscape(NOEL_VOYAGE.annonce)}</p>
                 <button type="button" class="noel-btn mt-5" onclick="noelActions.next()">On y va ! 👣</button>
             ` : `
                 <button type="button" class="noel-btn noel-btn--red mt-5" onclick="noelActions.next()">Voir la surprise ! 🎁</button>
@@ -413,7 +393,7 @@ function noelRender() {
     };
     const isScript = new URLSearchParams(location.search).has('script');
     document.getElementById('noel-main').innerHTML = isScript ? noelScreenScript() : screens[noelState.screen]();
-    document.getElementById('noel-count').textContent = `🔔 ${noelState.found.length}/${noelState.order.length}`;
+    document.getElementById('noel-count').textContent = `🔔 ${noelState.found.length}/${NOEL_CHAPITRES.length}`;
     if (!isScript && noelState.screen === 'voyage') noelVoyage.start();
 }
 

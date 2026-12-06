@@ -66,27 +66,25 @@ Les fichiers JS sont des **scripts classiques `defer` qui partagent la portée g
 
 Page indépendante ouverte par QR code : « La mission des lutins farceurs », pour les enfants de 3 à 5 ans de l'école d'escalade, guidés par un parent.
 
-- Un fil rouge en 7 étapes, une par jeu au sol (Pépin, Grelot et Paillette ont fait des bêtises). Chaque étape a 4 écrans :
+- Un fil rouge en 8 étapes, une par jeu au sol (Pépin, Grelot et Paillette ont fait des bêtises). Toutes les familles font les étapes dans le même ordre (celui de `NOEL_CHAPITRES`), en suivant les traces des lutins : l'appli n'indique jamais où se trouve un jeu (pas de zone ni de photo). Chaque étape a 4 écrans :
   1. le voyage (`js/noel/voyage.js`), 6 à 10 secondes, avec un bouton « Passer » :
      - le grelot retrouvé rejoint le traîneau (sauf au tout début) ;
      - le lutin suivant s'enfuit en laissant des traces de pas de sa couleur ; un bouton « On a suivi les traces ! » attend ensuite que la famille soit arrivée à la zone suivante ;
-     - l'enfant le retrouve par une action, choisie avec le champ `interaction` de l'étape : `toc` (toquer 3 fois à une porte), `secoue` (secouer le téléphone ou toucher le lutin), `cadeaux` (trouver le bon cadeau), `frotte` (frotter une vitre gelée, sur un canvas), `lampe` (éclairer une pièce noire avec le doigt), `cachecache` (toucher le lutin quand il sort la tête) ou `flocons` (attraper 5 flocons). Chaque étape a une action différente ;
+     - l'enfant le retrouve par une action, choisie avec le champ `interaction` de l'étape : `toc` (toquer 3 fois à une porte), `secoue` (secouer le téléphone ou toucher le lutin), `cadeaux` (trouver le bon cadeau), `frotte` (frotter une vitre gelée, sur un canvas), `lampe` (éclairer une pièce noire avec le doigt), `cachecache` (toucher le lutin quand il sort la tête), `flocons` (attraper 5 flocons) ou `cheminee` (tirer une corde vers le bas pour remonter le lutin de la cheminée). Chaque étape a une action différente ;
   2. la mission, avec la mise en scène animée de la bêtise (`js/noel/scenes.js`, une scène par `id` d'étape) ;
   3. le grelot caché : l'enfant touche le dessin collé sur le grelot trouvé parmi 4 ;
-  4. le bravo, avec l'annonce de la zone suivante.
+  4. le bravo, qui invite à suivre le lutin suivant.
 - Le voyage est piloté par des minuteurs. `noelVoyage.stop()` (appelé par `noelGo`) les annule et retire les écouteurs.
-- **Pas de Firebase ni de compte** : la progression est dans `localStorage` (`climbup_noel_lutins_v1`). La récompense finale est gérée en vrai à l'accueil.
+- **Pas de Firebase ni de compte** : la progression est dans `localStorage` (`climbup_noel_lutins_v2`). La récompense finale est gérée en vrai à l'accueil.
 - Fichiers :
-  - `js/noel/story.js` : tous les textes, zones, cachettes, symboles, points de départ et réglage de la voix. C'est le fichier à modifier pour adapter le jeu.
+  - `js/noel/story.js` : tous les textes, l'ordre des étapes, les cachettes, les symboles et le réglage de la voix. C'est le fichier à modifier pour adapter le jeu.
   - `js/noel/art.js` : les lutins et le Père Noël en SVG.
   - `js/noel/game.js` : le moteur (écrans, sauvegarde, sons).
   - `css/noel.css` : le style du jeu.
 - La page réutilise `js/render/themes.js` (décor, guirlande, traîneau) et le skin Noël de `css/styles.css`, mais aucun autre script de l'app.
-- Départ décalé : tirage au hasard parmi `NOEL_DEPARTS` ([1, 4]), ou forcé avec `noel.html?depart=4`. L'histoire reprend au début après la dernière étape.
 - Voix : à enregistrer par l'utilisateur. `noel.html?script` affiche la liste des fichiers (`noel/audio/<clé>.mp3`) et leurs textes. Il suffit ensuite de passer `NOEL_VOIX.active` à `true`. Le texte reste toujours affiché, en secours.
-- Photos des zones : déposer les images dans `noel/photos/` et renseigner `photo` dans chaque étape de `story.js`.
 - Documents à imprimer : `impressions/imprimer.html?doc=empreintes|grelots|affiches|affiche-appli|affiche-noel` (les deux dernières : affiches d'entrée avec QR code vers le site, adresse dans `SITE_URL` de `imprimer.js`), générés à partir de `story.js` et `art.js`, avec `&page=N` pour l'aperçu d'une page.
-  - Les PDF sont dans `impressions/` : empreintes au sol (4 par feuille A4), grelots recto-verso (jetons de 50 mm, 12 par feuille, recto puis verso pour chaque dessin, grille centrée pour que le verso tombe derrière le recto), affiches des 7 jeux et fiche d'installation.
+  - Les PDF sont dans `impressions/` : empreintes au sol (4 par feuille A4, nombre de feuilles par lutin calculé pour environ 6 empreintes par chemin), grelots recto-verso (jetons de 50 mm, 12 par feuille, recto puis verso pour chaque dessin, grille centrée pour que le verso tombe derrière le recto), affiches des 8 jeux et fiche d'installation.
   - Pour les régénérer après une modification des textes : `msedge --headless=new --no-pdf-header-footer --virtual-time-budget=6000 --print-to-pdf=<fichier> "file:///…/impressions/imprimer.html?doc=…"`.
 
 ## Enquête du goûter de Noël (`noel-enquete.html`)

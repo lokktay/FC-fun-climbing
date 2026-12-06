@@ -68,8 +68,9 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1B
     box-shadow: inset 0 0 0 2.2mm #E3262E, inset 0 0 0 3.2mm #fff, inset 0 0 0 4mm #12A150;
 }
 .token-lutin { width: 26mm; height: auto; }
-.token--verso .noel-lutins-group { display: flex; gap: .5mm; align-items: flex-end; }
-.token--verso .noel-lutins-group .noel-lutin-mini { width: 13mm; height: auto; }
+/* Les trois lutins ensemble : le groupe prend sa largeur naturelle (pas celle d'un seul lutin). */
+.token--verso .noel-lutins-group { display: flex; width: auto; gap: .5mm; align-items: flex-end; }
+.token--verso .noel-lutins-group .noel-lutin-mini { width: 12mm; height: auto; }
 
 /* --- Affiches et fiche d'installation --- */
 .page--poster { padding: 26mm 16mm 14mm; text-align: center; }
@@ -85,7 +86,7 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1B
 .poster-title { margin: 0; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 15mm; line-height: 1.05; color: #E3262E; }
 .poster-art { display: flex; justify-content: center; margin: 8mm 0 6mm; }
 .poster-lutin { width: 70mm; height: auto; }
-.poster-art .noel-lutins-group { display: flex; gap: 3mm; align-items: flex-end; }
+.poster-art .noel-lutins-group { display: flex; width: auto; gap: 3mm; align-items: flex-end; }
 .poster-art .noel-lutin-mini { width: 50mm; height: auto; }
 .poster-story { margin: 0 auto; max-width: 160mm; font-size: 7mm; font-weight: 800; line-height: 1.35; }
 .poster-mission {
@@ -108,6 +109,9 @@ body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #1B
 .recap small { color: #6B7280; font-size: 2.8mm; }
 .recap-num { font-family: 'Lilita One', sans-serif; font-size: 6mm; color: #E3262E; }
 .recap-emoji { font-size: 8mm; text-align: center; }
+.recap-lutin { white-space: nowrap; }
+.recap-grelot { display: flex; align-items: center; gap: 2mm; width: 40mm; }
+.recap-grelot .recap-emoji { flex: none; font-size: 7mm; line-height: 1; }
 .recap-dot { display: inline-block; width: 3mm; height: 3mm; margin-right: 1.5mm; border-radius: 50%; vertical-align: middle; }
 .recap-notes { margin: 6mm 0 0; padding-left: 6mm; text-align: left; font-size: 3.6mm; line-height: 1.5; color: #374151; }
 

@@ -20,19 +20,29 @@ function chaptersOf(lutinId) {
 }
 
 // --- 1. Empreintes à scotcher au sol ---
+// Les traces sont le seul moyen de trouver le jeu suivant : un chemin d'environ
+// PRINT_EMPREINTES_PAR_CHEMIN empreintes mène à chaque jeu (le premier part de l'affiche
+// d'entrée). Vers les jeux des trois lutins, les trois couleurs alternent.
+const PRINT_EMPREINTES_PAR_CHEMIN = 6;
+
 function docEmpreintes() {
     const pages = [];
+    const shared = NOEL_CHAPITRES.filter(chapter => chapter.lutin === 'tous').length;
     PRINT_LUTINS.forEach(id => {
         const lutin = NOEL_LUTINS[id];
         const vers = chaptersOf(id).map(chapter => `« ${chapter.titre} »`).join(', ');
-        for (let sheet = 0; sheet < 2; sheet += 1) {
+        const depart = NOEL_CHAPITRES[0].lutin === id ? ' (le premier chemin part de l’affiche d’entrée)' : '';
+        const own = NOEL_CHAPITRES.filter(chapter => chapter.lutin === id).length;
+        const needed = own * PRINT_EMPREINTES_PAR_CHEMIN + Math.ceil(shared * PRINT_EMPREINTES_PAR_CHEMIN / PRINT_LUTINS.length);
+        const sheets = Math.ceil(needed / 4);
+        for (let sheet = 0; sheet < sheets; sheet += 1) {
             pages.push(`
                 <section class="page page--feet">
                     <header class="feet-header">
                         ${noelLutinSvg(id, 'feet-header-lutin')}
                         <div>
-                            <strong>Traces de ${printEscape(lutin.nom)} (${PRINT_COULEURS_NOMS[id]}) · feuille ${sheet + 1}</strong>
-                            <span>À scotcher au sol pour mener vers : ${printEscape(vers)}</span>
+                            <strong>Traces de ${printEscape(lutin.nom)} (${PRINT_COULEURS_NOMS[id]}) · feuille ${sheet + 1} sur ${sheets}</strong>
+                            <span>À scotcher au sol pour mener vers : ${printEscape(vers)}${printEscape(depart)}</span>
                         </div>
                     </header>
                     <div class="feet-grid">
@@ -74,13 +84,15 @@ function docGrelots() {
 
 // --- 3. Affiches des jeux + fiche d'installation ---
 function docAffiches() {
+    const premier = NOEL_LUTINS[NOEL_CHAPITRES[0].lutin];
+    const communs = NOEL_CHAPITRES.filter(chapter => chapter.lutin === 'tous').map(chapter => `« ${chapter.titre} »`).join(' et ');
     const recap = `
         <section class="page page--poster">
             <div class="poster-band"></div>
             <h1 class="poster-title">Installation des jeux</h1>
-            <p class="poster-intro">La mission des lutins farceurs · ${NOEL_CHAPITRES.length} jeux dans l'ordre de l'histoire. Les familles commencent au jeu ${NOEL_DEPARTS.join(' ou au jeu ')}.</p>
+            <p class="poster-intro">La mission des lutins farceurs · ${NOEL_CHAPITRES.length} jeux. Toutes les familles les font dans cet ordre, en suivant les traces des lutins : l’appli n’indique pas où se trouve le jeu suivant.</p>
             <table class="recap">
-                <thead><tr><th>#</th><th>Jeu</th><th>Zone</th><th>Traces qui y mènent</th><th>Grelot</th><th>Mini-jeu dans l'appli</th></tr></thead>
+                <thead><tr><th>#</th><th>Jeu</th><th>Traces qui y mènent</th><th>Grelot</th><th>Mini-jeu dans l'appli</th></tr></thead>
                 <tbody>
                     ${NOEL_CHAPITRES.map((chapter, index) => {
                         const ids = chapter.lutin === 'tous' ? PRINT_LUTINS : [chapter.lutin];
@@ -88,17 +100,17 @@ function docAffiches() {
                             <tr>
                                 <td class="recap-num">${index + 1}</td>
                                 <td><strong>${printEscape(chapter.titre)}</strong><br><small>${printEscape(chapter.mission)}</small></td>
-                                <td>${printEscape(chapter.zone)}<br><small>${printEscape(chapter.cachette)}</small></td>
-                                <td>${ids.map(id => `<span class="recap-dot" style="background:${NOEL_LUTINS[id].couleur}"></span>${printEscape(NOEL_LUTINS[id].nom)}`).join('<br>')}</td>
-                                <td class="recap-emoji">${NOEL_SYMBOLES[chapter.symbole].emoji}</td>
+                                <td>${ids.map(id => `<span class="recap-lutin"><span class="recap-dot" style="background:${NOEL_LUTINS[id].couleur}"></span>${printEscape(NOEL_LUTINS[id].nom)}</span>`).join('<br>')}</td>
+                                <td><div class="recap-grelot"><span class="recap-emoji">${NOEL_SYMBOLES[chapter.symbole].emoji}</span><small>${printEscape(chapter.cachette)}</small></div></td>
                                 <td><small>${printEscape(NOEL_INTERACTIONS[chapter.interaction] || '')}</small></td>
                             </tr>`;
                     }).join('')}
                 </tbody>
             </table>
             <ul class="recap-notes">
-                <li>Entre deux jeux, scotcher 5 à 8 empreintes de la couleur du lutin du jeu suivant (pour « Le parcours du lutin », alterner les trois couleurs).</li>
-                <li>Cacher dans chaque zone une réserve de grelots du bon dessin : chaque enfant en prend un pour valider l'étape dans l'appli, et le garde.</li>
+                <li>Depuis l’affiche d’entrée (QR code), scotcher au sol les traces de ${printEscape(premier.nom)} jusqu’au jeu 1. Puis, entre deux jeux, environ ${PRINT_EMPREINTES_PAR_CHEMIN} empreintes de la couleur du lutin du jeu suivant${communs ? ` (vers ${printEscape(communs)}, alterner les trois couleurs)` : ''}.</li>
+                <li>Cacher à chaque jeu une réserve de grelots du bon dessin : chaque enfant en prend un pour valider l’étape dans l’appli, et le garde.</li>
+                <li>Tout le monde suit le même ordre : faire partir les familles à quelques minutes d’écart pour éviter les bouchons.</li>
             </ul>
         </section>`;
     const posters = NOEL_CHAPITRES.map((chapter, index) => {
@@ -190,7 +202,8 @@ function docAfficheNoel() {
                         <strong>Aide le Père Noël à tout réparer&nbsp;!</strong>
                         <span>📱 Scanne le QR code avec le téléphone d'un parent</span>
                         <span>🧒 Pour les enfants de 3 à 5 ans</span>
-                        <span>🔔 7 bêtises à réparer, 7 grelots à retrouver</span>
+                        <span>🔔 ${NOEL_CHAPITRES.length} bêtises à réparer, ${NOEL_CHAPITRES.length} grelots à retrouver</span>
+                        <span>👣 Suis les traces des lutins, de jeu en jeu</span>
                     </div>
                 </div>
             </div>

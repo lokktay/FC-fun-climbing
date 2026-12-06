@@ -79,17 +79,7 @@
 .noel-sleigh-wrap { overflow: hidden; margin: 0 -1.25rem .5rem; }
 .noel-sleigh { display: block; width: 90%; height: auto; margin: 0 auto; animation: noelFlyAway 3.5s ease-in-out infinite; }
 
-/* --- Où aller, consignes pour les parents --- */
-.noel-zone {
-    margin-top: 1.1rem;
-    padding: .9rem 1rem;
-    border-radius: 1.1rem;
-    background: var(--fest-track);
-    text-align: left;
-}
-.noel-zone-label { font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--fest-primary-dark); }
-.noel-zone-name { margin-top: .15rem; font-family: var(--fest-display); font-size: 1.35rem; color: #1B1B1B; }
-.noel-zone-photo { width: 100%; margin-top: .6rem; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .9rem; border: 3px solid #fff; }
+/* --- Consignes pour les parents --- */
 .noel-parents {
     margin-top: .9rem;
     padding: .85rem 1rem;
@@ -167,17 +157,18 @@
 .noel-symbol--wrong { opacity: .3; filter: grayscale(1); }
 .noel-oops { margin-top: .9rem; color: #B3121B; font-weight: 900; font-size: 1.05rem; }
 
-/* --- Grelots retrouvés --- */
-.noel-progress { display: flex; justify-content: center; gap: .35rem; margin-bottom: 1rem; }
+/* --- Grelots retrouvés (les ronds rétrécissent pour tenir sur une ligne) --- */
+.noel-progress { display: flex; justify-content: center; align-items: center; gap: .3rem; margin-bottom: 1rem; }
 .noel-progress span {
     display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
+    flex: 0 1 2.5rem;
+    min-width: 0;
+    aspect-ratio: 1;
     place-items: center;
     border: 2px dashed rgba(255, 255, 255, .75);
     border-radius: 50%;
     background: rgba(255, 255, 255, .18);
-    font-size: 1.15rem;
+    font-size: clamp(.85rem, 4vw, 1.15rem);
     filter: grayscale(1);
     opacity: .75;
 }
@@ -294,6 +285,9 @@
 .noel-prop--juggle { animation-name: noelJuggle; }
 .noel-prop-static { z-index: 1; }
 .noel-prop-orbit { left: calc(50% - 12px); bottom: 150px; width: 24px; animation: noelOrbit 1.2s linear infinite; }
+/* Le tournevis de Grelot, tenu par le manche */
+.noel-prop-tool { position: absolute; z-index: 3; transform-origin: 20% 80%; animation: noelTwist .5s ease-in-out infinite; }
+.noel-prop-tool svg { display: block; width: 100%; height: auto; }
 
 /* =====================================================================
    Le voyage entre deux bêtises
@@ -564,6 +558,77 @@
 }
 .noel-flake.is-caught { animation: noelFlakePop .35s ease-out forwards; pointer-events: none; }
 
+/* Le lutin tombé dans la cheminée, hissé avec une corde passée sur une poutre.
+   --lift (0 à 1) : hauteur du lutin ; --pull : de combien la poignée est tirée. */
+.noel-hoist-scene { position: absolute; inset: 0; }
+.noel-hoist-beam {
+    position: absolute;
+    left: calc(36% + 26px);
+    right: calc(26% - 12px);
+    top: 12px;
+    z-index: 1;
+    height: 12px;
+    border-radius: 6px;
+    background: #A86A32;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2);
+}
+.noel-hoist-line, .noel-hoist-rope {
+    position: absolute;
+    width: 6px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(45deg, #2563EB 0 4px, #93C5FD 4px 8px);
+}
+/* Brin qui descend jusqu'à la main levée du lutin, derrière la cheminée */
+.noel-hoist-line { left: calc(36% + 35px); top: 18px; z-index: 1; height: calc(190px - var(--lift) * 126px); transition: height .25s ease-out; }
+/* Le conduit coupe le lutin au pied de la cheminée : au départ, seul le bonnet dépasse. */
+.noel-chimney-shaft { position: absolute; left: calc(36% - 60px); top: 0; bottom: 16px; z-index: 2; width: 120px; overflow: hidden; }
+.noel-chimney-lutin {
+    position: absolute;
+    left: 0;
+    bottom: -52px;
+    transform: translateY(calc(var(--lift) * -126px));
+    transition: transform .25s ease-out;
+}
+.noel-chimney { position: absolute; left: calc(36% - 55px); bottom: 16px; z-index: 3; width: 110px; }
+.noel-chimney svg { display: block; width: 100%; height: auto; }
+.noel-hoist {
+    position: absolute;
+    left: calc(74% - 40px);
+    top: 18px;
+    bottom: 0;
+    z-index: 4;
+    width: 80px;
+    touch-action: none;
+    cursor: grab;
+}
+.noel-hoist .noel-hoist-rope { left: calc(50% - 3px); top: 0; height: calc(92px + var(--pull)); transition: height .35s cubic-bezier(.3, 1.5, .5, 1); }
+.noel-hoist-handle {
+    position: absolute;
+    left: calc(50% - 26px);
+    top: calc(88px + var(--pull));
+    width: 52px;
+    height: 52px;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #F0393F, #B3121B 70%);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, .25);
+    transition: top .35s cubic-bezier(.3, 1.5, .5, 1);
+}
+.noel-hoist.is-pulling { cursor: grabbing; }
+.noel-hoist.is-pulling .noel-hoist-rope, .noel-hoist.is-pulling .noel-hoist-handle { transition: none; }
+.noel-hoist-hint {
+    position: absolute;
+    left: calc(74% + 28px);
+    top: 96px;
+    z-index: 5;
+    font-size: 2.4rem;
+    pointer-events: none;
+    animation: noelPullHint 1s ease-in-out infinite;
+    transition: opacity .3s ease;
+}
+.noel-hoist-hint.is-hidden { opacity: 0; }
+@keyframes noelPullHint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(26px); } }
+
 /* 4. Le voilà ! */
 .noel-found-lutin { position: absolute; left: calc(50% - 60px); bottom: 30px; animation: noelPop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 .noel-sparkles span { position: absolute; font-size: 1.6rem; animation: noelTwinkle 1s ease-in-out infinite; }
@@ -591,6 +656,7 @@
 @keyframes noelMoodWobble { 0%, 100% { transform: rotate(-14deg) translateX(-10px); } 50% { transform: rotate(14deg) translateX(10px); } }
 @keyframes noelMoodOops { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 50% { transform: rotate(6deg) translateY(-4px); } }
 @keyframes noelMoodHop { 0%, 100% { transform: translateY(0) scaleY(.96); } 50% { transform: translateY(-22px) scaleY(1.03); } }
+@keyframes noelTwist { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(26deg); } }
 @keyframes noelScroll { from { background-position-x: 0; } to { background-position-x: -300px; } }
 @keyframes noelBellFly {
     0% { transform: translate(0, 0) scale(1); }
@@ -620,6 +686,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .noel-santa, .noel-lutin, .noel-lutin-mini, .noel-cast-art, .noel-sleigh, .noel-found-bell, .noel-confetti span,
-    .noel-scene-lutin, .noel-prop-orbit, .noel-parallax, .noel-runner-art, .noel-gift, .noel-zzz i, .noel-sparkles span { animation: none !important; }
+    .noel-scene-lutin, .noel-prop-orbit, .noel-prop-tool, .noel-parallax, .noel-runner-art, .noel-gift, .noel-zzz i, .noel-sparkles span,
+    .noel-hoist-hint { animation: none !important; }
     .noel-prop { display: none; }
 }

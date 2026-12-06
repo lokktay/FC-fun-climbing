@@ -3,7 +3,8 @@
 //   1. le grelot retrouvé rejoint le traîneau, qui traverse la neige (sauf au tout début) ;
 //   2. le lutin de la bêtise suivante ricane et s'enfuit en laissant des traces de pas ;
 //   3. l'enfant le retrouve avec une petite action, différente à chaque étape
-//      (toquer, secouer, cadeaux, frotter, lampe de poche, cache-cache, flocons) ;
+//      (toquer, secouer, cadeaux, frotter, lampe de poche, cache-cache, flocons,
+//      tirer la corde de la cheminée) ;
 //   4. « Le voilà ! » puis l'écran de mission, où l'on voit la bêtise en train de se faire.
 // Le bouton « Passer » va directement à la mission.
 
@@ -77,7 +78,7 @@ const noelVoyage = {
     stageTraineau() {
         const count = noelState.found.length;
         const lastSymbol = NOEL_SYMBOLES[noelChapter(noelState.found[count - 1]).symbole].emoji;
-        this.setText(`${NOEL_VOYAGE.traineau} 🔔 ${count}/${noelState.order.length}`);
+        this.setText(`${NOEL_VOYAGE.traineau} 🔔 ${count}/${NOEL_CHAPITRES.length}`);
         this.setStage(`
             <div class="noel-parallax noel-parallax--far"></div>
             <div class="noel-parallax noel-parallax--near"></div>
@@ -137,7 +138,8 @@ const noelVoyage = {
             frotte: this.actionFrotte,
             lampe: this.actionLampe,
             cachecache: this.actionCacheCache,
-            flocons: this.actionFlocons
+            flocons: this.actionFlocons,
+            cheminee: this.actionCheminee
         };
         // Les mini-jeux n'ont de place que pour un lutin : quand la bêtise est faite par
         // les trois, un seul (au hasard) se cache.
@@ -443,6 +445,78 @@ const noelVoyage = {
             this.later(token, 650, spawn);
         };
         spawn();
+    },
+
+    // Le lutin est tombé dans la cheminée : on tire la corde vers le bas pour le hisser,
+    // comme on assure un grimpeur. La poignée suit le doigt et remonte quand on lâche ;
+    // il faut environ 3 grands coups. Un simple toucher le fait monter un peu aussi.
+    actionCheminee(token, chapter) {
+        const maxPull = 95;
+        const fullLift = 285;
+        const stage = this.setStage(`
+            <div class="noel-hoist-scene" style="--lift:0">
+                <div class="noel-stage-ground"></div>
+                <div class="noel-hoist-beam"></div>
+                <div class="noel-hoist-line"></div>
+                <div class="noel-chimney-shaft"><div class="noel-chimney-lutin">${noelLutinArt(chapter.lutin, 'noel-voyage-lutin')}</div></div>
+                <div class="noel-chimney">${noelChimneySvg()}</div>
+                <button type="button" class="noel-hoist" aria-label="Tirer la corde" style="--pull:0px">
+                    <span class="noel-hoist-rope"></span>
+                    <span class="noel-hoist-handle"></span>
+                </button>
+                <div class="noel-hoist-hint" aria-hidden="true">👇</div>
+            </div>`);
+        const scene = stage.querySelector('.noel-hoist-scene');
+        const hoist = stage.querySelector('.noel-hoist');
+        const hint = stage.querySelector('.noel-hoist-hint');
+        let lifted = 0;
+        let nextSound = 0.25;
+        let done = false;
+        let startY = null;
+        let pull = 0;
+        let moved = 0;
+        const raise = amount => {
+            if (done || token !== this.token) return;
+            lifted = Math.min(fullLift, lifted + amount);
+            const ratio = lifted / fullLift;
+            scene.style.setProperty('--lift', ratio.toFixed(3));
+            if (ratio >= nextSound) {
+                nextSound += 0.25;
+                noelSfx('pull');
+                noelVibrate(25);
+            }
+            if (ratio >= 1) {
+                done = true;
+                this.later(token, 600, () => this.finish(token));
+            }
+        };
+        hoist.addEventListener('pointerdown', event => {
+            if (done || token !== this.token) return;
+            hoist.setPointerCapture(event.pointerId);
+            hint.classList.add('is-hidden');
+            hoist.classList.add('is-pulling');
+            startY = event.clientY;
+            pull = 0;
+            moved = 0;
+        });
+        hoist.addEventListener('pointermove', event => {
+            if (startY === null) return;
+            const offset = event.clientY - startY;
+            const next = Math.max(0, Math.min(maxPull, offset));
+            moved = Math.max(moved, Math.abs(offset));
+            if (next > pull) raise(next - pull);
+            pull = next;
+            hoist.style.setProperty('--pull', `${pull}px`);
+        });
+        const release = () => {
+            if (startY === null) return;
+            if (moved < 8) raise(fullLift / 6);
+            startY = null;
+            hoist.classList.remove('is-pulling');
+            hoist.style.setProperty('--pull', '0px');
+        };
+        hoist.addEventListener('pointerup', release);
+        hoist.addEventListener('pointercancel', release);
     }
 };
 
@@ -456,6 +530,17 @@ function noelVibrate(pattern) {
 
 function noelFootSvg(mirror) {
     return `<svg viewBox="0 0 24 34" aria-hidden="true" style="transform:rotate(90deg)${mirror ? ' scaleX(-1)' : ''}"><ellipse cx="12" cy="22" rx="8" ry="11" fill="currentColor"/><circle cx="5" cy="7" r="3" fill="currentColor"/><circle cx="11" cy="4" r="3.2" fill="currentColor"/><circle cx="17.5" cy="6" r="2.8" fill="currentColor"/></svg>`;
+}
+
+// Cheminée en briques avec de la neige sur le dessus (le lutin passe derrière).
+function noelChimneySvg() {
+    return `
+        <svg viewBox="0 0 110 92" aria-hidden="true">
+            <rect x="10" y="16" width="90" height="76" fill="#B4472F"/>
+            <path d="M10 34H100M10 52H100M10 70H100M40 16V34M70 16V34M25 34V52M55 34V52M85 34V52M40 52V70M70 52V70M25 70V92M55 70V92M85 70V92" stroke="#7A2A1B" stroke-width="2.5"/>
+            <rect x="2" y="8" width="106" height="16" rx="3" fill="#8E3523"/>
+            <path d="M0 11Q8 1 22 6Q34 -1 48 5Q62 -2 76 5Q92 -1 110 8V15H0Z" fill="#fff"/>
+        </svg>`;
 }
 
 function noelDoorSvg() {
