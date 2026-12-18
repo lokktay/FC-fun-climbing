@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un jeu de Noël pour ma salle</title>
+    <!-- Page à donner à une autre salle : elle personnalise le jeu des lutins (3 – 5 ans) ou
+         l'enquête (6 – 18 ans) et obtient un lien et un QR code. Rien n'est envoyé : tout est
+         dans le lien. Les jeux d'origine (noel.html, noel-enquete.html) ne sont pas touchés. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/creer.css">
+</head>
+<body class="antialiased">
+    <div class="app-shell theme-christmas fest-skin relative min-h-screen">
+        <div id="crea-decor" class="seasonal-decor" aria-hidden="true"></div>
+        <header class="app-header fest-header px-4 py-3 flex items-center justify-between gap-3">
+            <span class="fest-logo truncate text-lg sm:text-xl">🎁 Créer mon jeu de Noël</span>
+            <div id="crea-garland"></div>
+        </header>
+        <main id="crea-main" class="crea-main app-main"></main>
+    </div>
+
+    <script defer src="js/render/themes.js"></script>
+    <script defer src="js/lib/fflate-0.8.2.js"></script>
+    <script defer src="js/lib/qrcode-1.4.4.js"></script>
+    <script defer src="js/perso/dico.js"></script>
+    <script defer src="js/perso/base-lutins.js"></script>
+    <script defer src="js/perso/base-enquete.js"></script>
+    <script defer src="js/perso/partie.js"></script>
+    <script defer src="js/perso/qr.js"></script>
+    <script defer src="js/noel/art.js"></script>
+    <script defer src="js/enquete/art.js"></script>
+    <script defer src="js/perso/creer.js"></script>
+</body>
+</html>

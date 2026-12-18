@@ -107,6 +107,23 @@ Version pour les 6 – 13 ans : « Le sabotage du traîneau ». Seuls (mode solo
 - Documents : `impressions/imprimer.html?doc=enquete-panneaux|enquete-guide|enquete-dossiers|enquete-badges|enquete-installation|affiche-enquete` (PDF 7 à 12 dans `impressions/` : le 11 est le guide des ateliers pour l'équipe, le 12 les panneaux à poser sur chaque atelier pour les joueurs, sans les réponses) ; `enquete-dossiers&lieu=registre` pour un seul lieu.
 - Pas d'écharpe ni de guirlande comme accessoire (risque avec le système d'assurage) : seulement des bonnets, serre-têtes et badges.
 
+## Jeux personnalisés pour d'autres salles (`creer.html`)
+
+Page à donner à une autre salle : elle choisit « 3 – 5 ans » (lutins) ou « 6 – 18 ans » (enquête), personnalise le jeu (nom de la salle, titres, défis, équipe de suspects, coupable, mot de passe) et obtient un lien, un QR code et les documents à imprimer.
+
+- **Les jeux d'origine (`noel.html`, `noel-enquete.html`, `js/noel/story.js`, `js/enquete/story.js`) sont indépendants** : les textes de départ des parties personnalisées sont une copie (`js/perso/base-*.js`). En revanche les moteurs (`game.js`, `voyage.js`, `scenes.js`, `jeux.js`, `art.js`, `imprimer.js`) sont partagés : après les avoir modifiés, tester aussi une partie personnalisée.
+- **Pas de serveur** : toute la partie est dans l'adresse, après le `#` (JSON réduit aux changements, compressé, écrit en chiffres). Modifier un jeu change donc son QR code. Chaque partie a sa propre sauvegarde `localStorage`.
+- **Pour ne pas casser les QR codes déjà imprimés** : ne jamais modifier `js/perso/dico.js` (dictionnaire de compression), ne pas renommer les `id` des bases ni les clés des champs, n'ajouter des couleurs ou coiffures qu'à la fin des listes de `partie.js`.
+- Le contenu du lien n'est pas fiable (n'importe qui peut en fabriquer un) : tout passe par `persoNettoyer`. Un nouveau champ doit y être ajouté.
+- Fichiers :
+  - `js/perso/partie.js` : champs modifiables, nettoyage, code du lien, application aux données du jeu, répartition des alibis, vérification (`persoErreurs`).
+  - `js/perso/creer.js` + `css/creer.css` : l'éditeur (brouillon dans `climbup_creer_brouillon_l` / `_e`).
+  - `js/perso/jouer.js` : chargé par `partie-lutins.html` et `partie-enquete.html` avant le moteur ; remplace aussi à l'affichage les quelques mots écrits en dur dans les moteurs.
+  - `js/perso/qr.js` : lien et QR code. `js/lib/` : copies locales de fflate et qrcode-generator (MIT).
+  - `impressions/partie.html?doc=…#<code>` : mêmes documents que `imprimer.html`, adaptés par `impressions/partie.js`.
+- Enquête : chaque innocent reçoit un alibi (répartition automatique), donc il n'y a toujours qu'une solution. Chaque lieu garde le défi d'origine (`d`) ou devient un défi libre (`l`). Dans les textes, `{qui}` est remplacé par un ou plusieurs prénoms : écrire des phrases neutres.
+
+
 ## Firestore
 
 Collections et documents : `users`, `archivedUsers`, `leaderboards/allTime`, `appConfig/main`, `workshopImages`, `rewardImages`, `rewardReceptionDays`, `adminObservations`.

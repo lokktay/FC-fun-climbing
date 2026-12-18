@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressions de la partie personnalisée</title>
+    <!--
+        Documents à imprimer d'une partie créée avec creer.html (la partie est après le « # »).
+        Mêmes documents que imprimer.html, avec les textes de la partie :
+        partie.html?doc=affiche-noel | affiches | empreintes | grelots
+        partie.html?doc=affiche-enquete | enquete-panneaux | enquete-dossiers | enquete-badges | enquete-installation
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+    <link rel="stylesheet" href="imprimer.css">
+    <style>
+        .imprimer-barre { position: fixed; z-index: 10; right: 1rem; bottom: 1rem; max-width: 20rem; padding: 1rem; border-radius: 1rem; background: #fff; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); font: 14px/1.4 sans-serif; }
+        .imprimer-barre button { width: 100%; padding: .7rem 1rem; border: 0; border-radius: .7rem; background: #0B6B36; color: #fff; font: 700 16px sans-serif; cursor: pointer; }
+        .imprimer-barre p { margin: .6rem 0 0; color: #4B5563; }
+        @media print { .imprimer-barre { display: none; } }
+
+        /* Titre choisi dans creer.html : plus long que les titres d'origine. */
+        .xmas-title { font-size: 14mm; overflow-wrap: anywhere; }
+        /* QR code dense : il prend toute la largeur de la carte, à la place du mode d'emploi. */
+        .qr-dense .xmas-cast-lutin { width: 22mm; }
+        .qr-dense .xmas-cast-santa { width: 28mm; }
+        .qr-dense .enquete-suspect { width: 20mm; }
+        .qr-dense .enquete-question { width: 20mm; height: 23mm; font-size: 15mm; }
+        .qr-dense .xmas-cast, .qr-dense .enquete-suspects { margin-top: 3mm; }
+        .qr-dense .xmas-card { padding: 8mm 8mm 5mm; }
+        .qr-dense .xmas-story { font-size: 4.6mm; }
+        .qr-dense .xmas-qr-row { flex-direction: column; gap: 2mm; margin-top: 3mm; }
+        .qr-dense .xmas-qr { flex: none; width: 122mm; }
+        .qr-dense .xmas-how { text-align: center; }
+        .qr-dense .xmas-how span:nth-of-type(n + 2) { display: none; }
+        /* Plus de 12 suspects : cinq par ligne, pour que les consignes tiennent sur la page. */
+        .grande-equipe .install-suspects { grid-template-columns: repeat(5, 1fr); }
+    </style>
+</head>
+<body>
+    <div id="pages"></div>
+    <div class="imprimer-barre">
+        <button type="button" onclick="window.print()">🖨️ Imprimer ou enregistrer en PDF</button>
+        <p>Format A4, marges : aucune, graphiques d’arrière-plan : oui.</p>
+    </div>
+    <script src="../js/lib/fflate-0.8.2.js"></script>
+    <script src="../js/lib/qrcode-1.4.4.js"></script>
+    <script src="../js/perso/dico.js"></script>
+    <script src="../js/perso/base-lutins.js"></script>
+    <script src="../js/perso/base-enquete.js"></script>
+    <script src="../js/perso/partie.js"></script>
+    <script src="../js/perso/jouer.js"></script>
+    <script src="../js/perso/qr.js"></script>
+    <script src="../js/noel/art.js"></script>
+    <script src="../js/enquete/art.js"></script>
+    <script src="imprimer.js"></script>
+    <script src="partie.js"></script>
+</body>
+</html>
