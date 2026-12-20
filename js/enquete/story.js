@@ -40,17 +40,17 @@ const ENQ_ACCESSOIRES = {
 // - look         : le portrait dessiné (peau, cheveux, coiffure : court, long, chignon,
 //                  boucles, rase, queue), à ajuster pour que chacun se reconnaisse.
 const ENQ_SUSPECTS = [
-    { id: 'alex', nom: 'Alex', tete: 'bonnet', badge: 'sapin', manie: '', look: { peau: '#F2C9A0', cheveux: '#3B2A1E', coiffure: 'court' } },
-    { id: 'antoine', nom: 'Antoine', tete: 'bonnet', badge: 'etoile', manie: '', look: { peau: '#E8B48A', cheveux: '#6B4423', coiffure: 'boucles' } },
-    { id: 'arthur', nom: 'Arthur', tete: 'aucun', badge: 'etoile', manie: '', look: { peau: '#F5D0B0', cheveux: '#C8923A', coiffure: 'court' } },
-    { id: 'cassandra', nom: 'Cassandra', tete: 'lutin', badge: 'etoile', manie: '', look: { peau: '#C98E63', cheveux: '#2A1B12', coiffure: 'long' } },
-    { id: 'francky', nom: 'Francky', tete: 'aucun', badge: 'sapin', manie: '', look: { peau: '#F2C9A0', cheveux: '#4A4A4A', coiffure: 'rase' } },
-    { id: 'gaspard', nom: 'Gaspard', tete: 'lutin', badge: 'sapin', manie: '', look: { peau: '#F5D0B0', cheveux: '#8B5A2B', coiffure: 'boucles' } },
-    { id: 'josephine', nom: 'Joséphine', tete: 'bonnet', badge: 'etoile', manie: '', look: { peau: '#EBC09A', cheveux: '#A0522D', coiffure: 'chignon' } },
-    { id: 'matthieu', nom: 'Matthieu', tete: 'aucun', badge: 'flocon', manie: '', look: { peau: '#F2C9A0', cheveux: '#2A1B12', coiffure: 'court' } },
-    { id: 'pierret', nom: 'Pierre T', tete: 'aucun', badge: 'flocon', manie: '', look: { peau: '#E8B48A', cheveux: '#5B3A1E', coiffure: 'queue' } },
-    { id: 'pierrek', nom: 'Pierre K', tete: 'bonnet', badge: 'etoile', manie: '', look: { peau: '#F5D0B0', cheveux: '#3B2A1E', coiffure: 'court' } },
-    { id: 'tommee', nom: 'Tommee', tete: 'lutin', badge: 'flocon', manie: '', look: { peau: '#D9A57A', cheveux: '#E2B659', coiffure: 'long' } }
+    { id: 'alex', nom: 'Alex', tete: 'bonnet', badge: 'sapin', photo: 'img/moniteurs/alex.jpg', manie: '', look: { peau: '#F2C9A0', cheveux: '#3B2A1E', coiffure: 'court' } },
+    { id: 'antoine', nom: 'Antoine', tete: 'bonnet', badge: 'etoile', photo: 'img/moniteurs/antoine.jpg', manie: '', look: { peau: '#E8B48A', cheveux: '#6B4423', coiffure: 'boucles' } },
+    { id: 'arthur', nom: 'Arthur', tete: 'aucun', badge: 'etoile', photo: 'img/moniteurs/arthur.jpg', manie: '', look: { peau: '#F5D0B0', cheveux: '#C8923A', coiffure: 'court' } },
+    { id: 'cassandra', nom: 'Cassandra', tete: 'lutin', badge: 'etoile', photo: 'img/moniteurs/cassandra.jpg', manie: '', look: { peau: '#C98E63', cheveux: '#2A1B12', coiffure: 'long' } },
+    { id: 'francky', nom: 'Francky', tete: 'aucun', badge: 'sapin', photo: 'img/moniteurs/francky.jpg', manie: '', look: { peau: '#F2C9A0', cheveux: '#4A4A4A', coiffure: 'rase' } },
+    { id: 'gaspard', nom: 'Gaspard', tete: 'lutin', badge: 'sapin', photo: 'img/moniteurs/gaspard.jpg', manie: '', look: { peau: '#F5D0B0', cheveux: '#8B5A2B', coiffure: 'boucles' } },
+    { id: 'josephine', nom: 'Joséphine', tete: 'bonnet', badge: 'etoile', photo: 'img/moniteurs/josephine.jpg', manie: '', look: { peau: '#EBC09A', cheveux: '#A0522D', coiffure: 'chignon' } },
+    { id: 'matthieu', nom: 'Matthieu', tete: 'aucun', badge: 'flocon', photo: 'img/moniteurs/matthieu.jpg', manie: '', look: { peau: '#F2C9A0', cheveux: '#2A1B12', coiffure: 'court' } },
+    { id: 'pierret', nom: 'Pierre T', tete: 'aucun', badge: 'flocon', photo: 'img/moniteurs/pierret.jpg', manie: '', look: { peau: '#E8B48A', cheveux: '#5B3A1E', coiffure: 'queue' } },
+    { id: 'pierrek', nom: 'Pierre K', tete: 'bonnet', badge: 'etoile', photo: 'img/moniteurs/pierrek.jpg', manie: '', look: { peau: '#F5D0B0', cheveux: '#3B2A1E', coiffure: 'court' } },
+    { id: 'tommee', nom: 'Tommee', tete: 'lutin', badge: 'flocon', photo: 'img/moniteurs/tommee.jpg', manie: '', look: { peau: '#D9A57A', cheveux: '#E2B659', coiffure: 'long' } }
 ];
 
 // Les témoins qui racontent ce qu'ils ont vu (dessins de js/noel/art.js).
