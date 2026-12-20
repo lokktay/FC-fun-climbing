@@ -20,8 +20,8 @@ const ENQ_COUPABLE = 'pierrek';
 // Pas d'écharpe ni de guirlande autour du cou : ça peut se prendre dans le système d'assurage.
 const ENQ_ACCESSOIRES = {
     tete: {
-        bonnet: { nom: 'un bonnet de Père Noël', court: 'Bonnet', emoji: '🎅' },
-        renne: { nom: 'un serre-tête de renne', court: 'Renne', emoji: '🦌' },
+        bonnet: { nom: 'un bonnet rouge de Père Noël', court: 'Bonnet rouge', emoji: '🎅' },
+        lutin: { nom: 'un bonnet vert de lutin', court: 'Bonnet vert', emoji: '🧝' },
         aucun: { nom: 'rien sur la tête', court: 'Tête nue', emoji: '🙂' }
     },
     badge: {
@@ -33,6 +33,9 @@ const ENQ_ACCESSOIRES = {
 
 // Les suspects : l'équipe des moniteurs.
 // - tete / badge : accessoires du jour J (voir ENQ_ACCESSOIRES)
+// - photo        : (facultatif) photo du moniteur, par exemple 'img/moniteurs/alex.jpg'. Elle
+//                  remplace le portrait dessiné ; le badge est ajouté dessus tout seul. Ce que
+//                  le moniteur porte sur la tête en photo doit correspondre à « tete ».
 // - manie        : petite phrase rigolote affichée sur la fiche ('' = rien)
 // - look         : le portrait dessiné (peau, cheveux, coiffure : court, long, chignon,
 //                  boucles, rase, queue), à ajuster pour que chacun se reconnaisse.
@@ -40,14 +43,14 @@ const ENQ_SUSPECTS = [
     { id: 'alex', nom: 'Alex', tete: 'bonnet', badge: 'sapin', manie: '', look: { peau: '#F2C9A0', cheveux: '#3B2A1E', coiffure: 'court' } },
     { id: 'antoine', nom: 'Antoine', tete: 'bonnet', badge: 'etoile', manie: '', look: { peau: '#E8B48A', cheveux: '#6B4423', coiffure: 'boucles' } },
     { id: 'arthur', nom: 'Arthur', tete: 'aucun', badge: 'etoile', manie: '', look: { peau: '#F5D0B0', cheveux: '#C8923A', coiffure: 'court' } },
-    { id: 'cassandra', nom: 'Cassandra', tete: 'renne', badge: 'etoile', manie: '', look: { peau: '#C98E63', cheveux: '#2A1B12', coiffure: 'long' } },
+    { id: 'cassandra', nom: 'Cassandra', tete: 'lutin', badge: 'etoile', manie: '', look: { peau: '#C98E63', cheveux: '#2A1B12', coiffure: 'long' } },
     { id: 'francky', nom: 'Francky', tete: 'aucun', badge: 'sapin', manie: '', look: { peau: '#F2C9A0', cheveux: '#4A4A4A', coiffure: 'rase' } },
-    { id: 'gaspard', nom: 'Gaspard', tete: 'renne', badge: 'sapin', manie: '', look: { peau: '#F5D0B0', cheveux: '#8B5A2B', coiffure: 'boucles' } },
+    { id: 'gaspard', nom: 'Gaspard', tete: 'lutin', badge: 'sapin', manie: '', look: { peau: '#F5D0B0', cheveux: '#8B5A2B', coiffure: 'boucles' } },
     { id: 'josephine', nom: 'Joséphine', tete: 'bonnet', badge: 'etoile', manie: '', look: { peau: '#EBC09A', cheveux: '#A0522D', coiffure: 'chignon' } },
-    { id: 'matthieu', nom: 'Matthieu', tete: 'bonnet', badge: 'flocon', manie: '', look: { peau: '#F2C9A0', cheveux: '#2A1B12', coiffure: 'court' } },
+    { id: 'matthieu', nom: 'Matthieu', tete: 'aucun', badge: 'flocon', manie: '', look: { peau: '#F2C9A0', cheveux: '#2A1B12', coiffure: 'court' } },
     { id: 'pierret', nom: 'Pierre T', tete: 'aucun', badge: 'flocon', manie: '', look: { peau: '#E8B48A', cheveux: '#5B3A1E', coiffure: 'queue' } },
     { id: 'pierrek', nom: 'Pierre K', tete: 'bonnet', badge: 'etoile', manie: '', look: { peau: '#F5D0B0', cheveux: '#3B2A1E', coiffure: 'court' } },
-    { id: 'tommee', nom: 'Tommee', tete: 'renne', badge: 'flocon', manie: '', look: { peau: '#D9A57A', cheveux: '#E2B659', coiffure: 'long' } }
+    { id: 'tommee', nom: 'Tommee', tete: 'lutin', badge: 'flocon', manie: '', look: { peau: '#D9A57A', cheveux: '#E2B659', coiffure: 'long' } }
 ];
 
 // Les témoins qui racontent ce qu'ils ont vu (dessins de js/noel/art.js).
@@ -439,8 +442,8 @@ const ENQ_LIEUX = [
         indice: {
             type: 'preuve',
             critere: { tete: 'bonnet' },
-            apprentis: 'Pépin : « Un gros pompon blanc tout doux… Il vient d’un bonnet de Père Noël 🎅 ! Le voleur porte un bonnet. »',
-            agents: 'Pépin : « Une boule blanche toute douce et des poils de fausse fourrure rouge… Aucun renne n’a de fourrure rouge. Qu’est-ce qui peut perdre ça, d’après vous ? »'
+            apprentis: 'Pépin : « Un gros pompon blanc tout doux… Et des poils rouges : il vient d’un bonnet de Père Noël 🎅, pas d’un bonnet vert de lutin ! Le voleur porte un bonnet rouge. »',
+            agents: 'Pépin : « Une boule blanche toute douce et des poils de fausse fourrure rouge… Mon bonnet de lutin à moi est vert, ça ne vient donc pas de là. Qu’est-ce qui peut perdre ça, d’après vous ? »'
         }
     },
     {

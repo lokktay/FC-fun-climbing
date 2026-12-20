@@ -54,7 +54,7 @@ const NOEL_INTRO = {
     titre: 'La mission des lutins farceurs',
     texte: [
         'Cette nuit, le Père Noël a prêté la salle Climb Up à ses trois lutins, pour qu’ils s’entraînent à grimper… dans les cheminées !',
-        'Mais Pépin, Grelot et Paillette ont fait plein de bêtises. Et le pire : ils ont caché les 8 grelots magiques du traîneau ! Sans eux, le traîneau ne pourra pas voler.',
+        'Mais Pépin, Grelot et Paillette ont fait plein de bêtises. Et le pire : ils ont caché les 7 grelots magiques du traîneau ! Sans eux, le traîneau ne pourra pas voler.',
         'Tu veux bien nous aider à tout réparer ?'
     ]
 };
@@ -119,17 +119,6 @@ const NOEL_CHAPITRES = [
         bravo: 'Quel équilibre ! Même Grelot n’y arrive pas.'
     },
     {
-        id: 'riviere',
-        lutin: 'grelot',
-        titre: 'La rivière de neige',
-        histoire: 'En courant, Grelot a renversé un énorme sac de neige ! Il y en a partout… Pour traverser la rivière, il faut passer par le chemin magique des lutins.',
-        mission: 'Traversez la rivière en suivant le parcours, du début jusqu’à la fin, sans mettre les pieds dans la neige : on marche en équilibre, on enjambe, on saute d’un îlot à l’autre…',
-        cachette: 'Le grelot attend de l’autre côté de la rivière.',
-        symbole: 'cadeau',
-        interaction: 'frotte',
-        bravo: 'Tu as traversé sans te mouiller les pieds !'
-    },
-    {
         id: 'montagne',
         lutin: 'grelot',
         titre: 'La montagne dévissée',
@@ -176,7 +165,7 @@ const NOEL_CHAPITRES = [
 ];
 
 const NOEL_FIN = {
-    titre: 'Les 8 grelots sont revenus !',
+    titre: 'Les 7 grelots sont revenus !',
     // « {prenom} » est remplacé par le prénom de l'enfant.
     texte: [
         'Le traîneau peut s’envoler…',
@@ -185,7 +174,7 @@ const NOEL_FIN = {
     ],
     accueil: 'Va vite montrer cet écran à l’accueil !',
     // Texte de l'enregistrement de fin (la voix ne peut pas dire le prénom).
-    voix: 'Les 8 grelots sont revenus ! Le traîneau peut s’envoler ! Merci, tu es un vrai lutin grimpeur ! Les lutins promettent d’être sages… jusqu’à l’année prochaine. Va vite montrer cet écran à l’accueil !'
+    voix: 'Les 7 grelots sont revenus ! Le traîneau peut s’envoler ! Merci, tu es un vrai lutin grimpeur ! Les lutins promettent d’être sages… jusqu’à l’année prochaine. Va vite montrer cet écran à l’accueil !'
 };
 
 // Voix enregistrée : mettre « active: true » quand les fichiers sont dans le dossier.

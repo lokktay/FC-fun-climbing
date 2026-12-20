@@ -3,8 +3,8 @@
 // Les textes sont dans js/noel/story.js, les dessins dans js/noel/art.js.
 // La progression reste sur le téléphone (localStorage) : pas de compte, pas de réseau.
 
-// v2 : 8 étapes dans un ordre unique (la v1 avait 7 étapes et des départs décalés).
-const NOEL_STORAGE_KEY = 'climbup_noel_lutins_v2';
+// v3 : 7 étapes (la v2 en avait 8, avec la rivière de neige).
+const NOEL_STORAGE_KEY = 'climbup_noel_lutins_v3';
 const NOEL_SCREENS = ['intro', 'prenom', 'voyage', 'mission', 'grelot', 'bravo', 'fin'];
 
 let noelState = null;

@@ -1,6 +1,10 @@
 'use strict';
 // Portraits dessinés des moniteurs suspects (SVG en aplats, style des lutins de js/noel/art.js).
 // Le look de chacun se règle dans ENQ_SUSPECTS (js/enquete/story.js).
+// Un suspect avec une « photo » est affiché avec sa photo à la place du dessin.
+
+// Racine du site : les photos s'affichent aussi depuis les pages du dossier impressions/.
+const ENQ_RACINE = new URL('../../', document.currentScript.src).href;
 
 function enqHairSvg(style, color) {
     switch (style) {
@@ -38,13 +42,15 @@ function enqHairSvg(style, color) {
 }
 
 function enqHeadwearSvg(tete) {
-    if (tete === 'bonnet') {
+    if (tete === 'bonnet' || tete === 'lutin') {
+        const [tissu, ombre] = tete === 'bonnet' ? ['#E3262E', '#B3121B'] : ['#12A150', '#0B6B36'];
         return `
-            <path d="M30 50Q36 6 76 12Q104 18 104 44Q94 30 84 32Q90 40 90 50Z" fill="#E3262E"/>
-            <path d="M84 32Q94 30 104 44Q100 26 86 24Z" fill="#B3121B"/>
+            <path d="M30 50Q36 6 76 12Q104 18 104 44Q94 30 84 32Q90 40 90 50Z" fill="${tissu}"/>
+            <path d="M84 32Q94 30 104 44Q100 26 86 24Z" fill="${ombre}"/>
             <circle cx="104" cy="48" r="8" fill="#fff"/>
             <path d="M26 50Q60 40 94 50L94 60Q60 50 26 60Z" fill="#fff"/>`;
     }
+    // Encore utilisé par les jeux personnalisés (js/perso/base-enquete.js).
     if (tete === 'renne') {
         const antler = `<path d="M0 0Q-2 -14 -8 -24M-3 -12L-12 -14M-5 -19L-2 -28" stroke="#8B5A2B" stroke-width="4.5" stroke-linecap="round" fill="none"/>`;
         return `
@@ -63,8 +69,22 @@ function enqBadgeSvg(badge) {
     return `<g stroke="#2563EB" stroke-width="2" stroke-linecap="round"><path d="M0 -9V9M-8 -4.5L8 4.5M-8 4.5L8 -4.5"/></g>`;
 }
 
+function enqBadgeRond(badge) {
+    return `<g transform="translate(84 118)"><circle r="12" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>${enqBadgeSvg(badge)}</g>`;
+}
+
+// La photo remplit le cadre du portrait (6 x 7) : elle est recadrée au centre si besoin.
+function enqPhotoSvg(suspect, className) {
+    return `
+        <svg class="${className}" viewBox="0 0 120 140" aria-hidden="true">
+            <svg width="120" height="140" style="border-radius:12px;overflow:hidden"><image href="${ENQ_RACINE}${suspect.photo}" width="120" height="140" preserveAspectRatio="xMidYMid slice"/></svg>
+            ${enqBadgeRond(suspect.badge)}
+        </svg>`;
+}
+
 // Portrait d'un suspect. « rayé » : grisé avec une croix (innocenté dans le carnet).
 function enqSuspectSvg(suspect, className = '') {
+    if (suspect.photo) return enqPhotoSvg(suspect, className);
     const look = suspect.look || {};
     const skin = look.peau || '#F2C9A0';
     const hair = enqHairSvg(look.coiffure, look.cheveux || '#3B2A1E');
@@ -85,7 +105,7 @@ function enqSuspectSvg(suspect, className = '') {
             <circle cx="43" cy="76" r="4.5" fill="#FF9DB5" opacity=".6"/><circle cx="77" cy="76" r="4.5" fill="#FF9DB5" opacity=".6"/>
             <path d="M51 80Q60 88 69 80" stroke="${ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
             ${enqHeadwearSvg(suspect.tete)}
-            <g transform="translate(84 118)"><circle r="12" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>${enqBadgeSvg(suspect.badge)}</g>
+            ${enqBadgeRond(suspect.badge)}
         </svg>`;
 }
 

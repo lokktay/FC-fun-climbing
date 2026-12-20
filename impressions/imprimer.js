@@ -557,7 +557,7 @@ function docEnqueteInstallation() {
             <div class="poster-band"></div>
             <p class="poster-kicker">Réservé aux moniteurs · ne pas afficher</p>
             <h2 class="install-title">Accessoires du jour J</h2>
-            <p class="install-count">À prévoir : ${Object.keys(ENQ_ACCESSOIRES.tete).filter(id => id !== 'aucun').map(id => `${compte('tete', id)} × ${printEscape(ENQ_ACCESSOIRES.tete[id].nom)}`).join(' · ')} · badges : imprimer.html?doc=enquete-badges</p>
+            <p class="install-count">À prévoir : ${Object.keys(ENQ_ACCESSOIRES.tete).filter(id => id !== 'aucun').map(id => `${compte('tete', id)} × ${printEscape(ENQ_ACCESSOIRES.tete[id].nom.replace(/^une? /, ''))}`).join(' · ')} · badges : imprimer.html?doc=enquete-badges</p>
             <div class="install-suspects">
                 ${ENQ_SUSPECTS.map(suspect => `
                     <div class="install-suspect ${suspect.id === ENQ_COUPABLE ? 'is-culprit' : ''}">
@@ -706,13 +706,13 @@ function docEnqueteGuide() {
                 </div>
             </div>
             <h2 class="guide-h2">Comment on trouve le coupable</h2>
-            <p class="guide-text">Chaque moniteur porte deux accessoires le jour J : <b>sur la tête</b> (bonnet de Père Noël, serre-tête de renne ou rien) et <b>un badge</b> (étoile, sapin ou flocon). Les indices se croisent :</p>
+            <p class="guide-text">Chaque moniteur porte deux accessoires le jour J : <b>sur la tête</b> (${Object.values(ENQ_ACCESSOIRES.tete).map(item => printEscape(item.nom.replace(/^une? /, '').replace(/ sur la tête$/, ''))).join(', ').replace(/, ([^,]*)$/, ' ou $1')}) et <b>un badge</b> (étoile, sapin ou flocon). Les indices se croisent :</p>
             <ul class="guide-list">
                 <li><b>6 alibis</b> innocentent les ${ENQ_SUSPECTS.length - 1} autres moniteurs.</li>
-                <li><b>2 preuves</b> : le coupable porte un <b>bonnet</b> et un <b>badge étoile</b> (seuls 3 moniteurs ont les deux).</li>
+                <li><b>2 preuves</b> : le coupable porte <b>${printEscape(ENQ_ACCESSOIRES.tete.bonnet.nom)}</b> et un <b>badge étoile</b> (ils sont ${ENQ_SUSPECTS.filter(suspect => suspect.tete === 'bonnet' && suspect.badge === 'etoile').length} à avoir les deux).</li>
                 <li><b>1 mobile</b> : la lettre déchirée (« je rêve de conduire ton traîneau »).</li>
             </ul>
-            <div class="guide-secret">🤫 Coupable : <b>${printEscape(nomCoupable)}</b> (bonnet + badge étoile) · mot de passe : <b>${printEscape(ENQ_MOT_DE_PASSE)}</b>. La liste des accessoires de chacun est sur la fiche 8.</div>
+            <div class="guide-secret">🤫 Coupable : <b>${printEscape(nomCoupable)}</b> (${printEscape(ENQ_ACCESSOIRES.tete.bonnet.court.toLowerCase())} + badge étoile) · mot de passe : <b>${printEscape(ENQ_MOT_DE_PASSE)}</b>. La liste des accessoires de chacun est sur la fiche 8.</div>
         </section>
         <section class="page page--guide">
             ${entete('Préparer la salle et le jour J')}
@@ -727,7 +727,7 @@ function docEnqueteGuide() {
                     <tr><td><b>PDF 12</b></td><td>Les panneaux des ateliers, à poser devant chaque atelier pour les joueurs</td></tr>
                 </tbody>
             </table>
-            <p class="guide-text"><b>Matériel en plus :</b> 5 bonnets de Père Noël et 3 serre-têtes de renne, 4 enveloppes (relais de la cheminée et du toit), 7 pochettes (lettre déchirée), 12 paquets cadeaux, le sapin en corde, un petit miroir (grotte), scotch, ciseaux, épingles. Plastifier ce qui reste au mur, et imprimer assez d’exemplaires à emporter (messages, télégrammes, lettres) pour toutes les équipes.</p>
+            <p class="guide-text"><b>Matériel en plus :</b> ${Object.keys(ENQ_ACCESSOIRES.tete).filter(id => id !== 'aucun').map(id => `${ENQ_SUSPECTS.filter(suspect => suspect.tete === id).length} × ${printEscape(ENQ_ACCESSOIRES.tete[id].nom.replace(/^une? /, ''))}`).join(', ')}, 4 enveloppes (relais de la cheminée et du toit), 7 pochettes (lettre déchirée), 12 paquets cadeaux, le sapin en corde, un petit miroir (grotte), scotch, ciseaux, épingles. Plastifier ce qui reste au mur, et imprimer assez d’exemplaires à emporter (messages, télégrammes, lettres) pour toutes les équipes.</p>
             <h2 class="guide-h2">Les rôles le jour J</h2>
             <ul class="guide-list">
                 <li><b>Aux ${murs.length} ateliers d’escalade</b> : un moniteur assure sur les deux voies. Il donne le feu vert et surveille que personne ne reste sous le grimpeur.</li>
